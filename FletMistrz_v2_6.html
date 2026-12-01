@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FletMistrz 2.6 – Interaktywna Nauka Gry na Flecie</title>
+    <!-- Tailwind CSS -->
+    <style>
+/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
+@layer properties;
+:root, :host {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  --color-amber-50: oklch(98.7% 0.022 95.277);
+  --color-amber-100: oklch(96.2% 0.059 95.617);
+  --color-amber-200: oklch(92.4% 0.12 95.746);
+  --color-amber-300: oklch(87.9% 0.169 91.605);
+  --color-amber-400: oklch(82.8% 0.189 84.429);
+  --color-amber-500: oklch(76.9% 0.188 70.08);
+  --color-amber-600: oklch(66.6% 0.179 58.318);
+  --color-amber-700: oklch(55.5% 0.163 48.998);
+  --color-amber-800: oklch(47.3% 0.137 46.201);
+  --color-amber-950: oklch(27.9% 0.077 45.635);
+  --color-emerald-600: oklch(59.6% 0.145 163.225);
+  --color-emerald-700: oklch(50.8% 0.118 165.612);
+  --color-indigo-600: oklch(51.1% 0.262 276.966);
+  --color-indigo-700: oklch(45.7% 0.24 277.023);
+  --color-rose-50: oklch(96.9% 0.015 12.422);
+  --color-rose-100: oklch(94.1% 0.03 12.58);
+  --color-rose-200: oklch(89.2% 0.058 10.001);
+  --color-rose-500: oklch(64.5% 0.246 16.439);
+  --color-rose-600: oklch(58.6% 0.253 17.585);
+  --color-rose-700: oklch(51.4% 0.222 16.935);
+  --color-slate-50: oklch(98.4% 0.003 247.858);
+  --color-slate-100: oklch(96.8% 0.007 247.896);
+  --color-slate-200: oklch(92.9% 0.013 255.508);
+  --color-slate-300: oklch(86.9% 0.022 252.894);
+  --color-slate-400: oklch(70.4% 0.04 256.788);
+  --color-slate-500: oklch(55.4% 0.046 257.417);
+  --color-slate-600: oklch(44.6% 0.043 257.281);
+  --color-slate-700: oklch(37.2% 0.044 257.287);
+  --color-slate-800: oklch(27.9% 0.041 260.031);
+  --color-slate-900: oklch(20.8% 0.042 265.755);
+  --color-white: #fff;
+  --spacing: 0.25rem;
+  --container-6xl: 72rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: calc(2.25 / 1.875);
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --tracking-wider: 0.05em;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --drop-shadow-md: 0 3px 3px rgb(0 0 0 / 0.12);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-mono);
+}
+*, ::after, ::before, ::backdrop, ::file-selector-button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+html, :host {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: var(--default-font-family, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+  font-feature-settings: var(--default-font-feature-settings, normal);
+  font-variation-settings: var(--default-font-variation-settings, normal);
+  -webkit-tap-highlight-color: transparent;
+}
+hr {
+  height: 0;
+  color: inherit;
+  border-top-width: 1px;
+}
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+a {
+  color: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+}
+b, strong {
+  font-weight: bolder;
+}
+code, kbd, samp, pre {
+  font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+  font-feature-settings: var(--default-mono-font-feature-settings, normal);
+  font-variation-settings: var(--default-mono-font-variation-settings, normal);
+  font-size: 1em;
+}
+small {
+  font-size: 80%;
+}
+sub, sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sub {
+  bottom: -0.25em;
+}
+sup {
+  top: -0.5em;
+}
+table {
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
+}
+:-moz-focusring {
+  outline: auto;
+}
+progress {
+  vertical-align: baseline;
+}
+summary {
+  display: list-item;
+}
+ol, ul, menu {
+  list-style: none;
+}
+img, svg, video, canvas, audio, iframe, embed, object {
+  display: block;
+  vertical-align: middle;
+}
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+button, input, select, optgroup, textarea, ::file-selector-button {
+  font: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border-radius: 0;
+  background-color: transparent;
+  opacity: 1;
+}
+:where(select:is([multiple], [size])) optgroup {
+  font-weight: bolder;
+}
+:where(select:is([multiple], [size])) optgroup option {
+  padding-inline-start: 20px;
+}
+::file-selector-button {
+  margin-inline-end: 4px;
+}
+::placeholder {
+  opacity: 1;
+}
+@supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+  ::placeholder {
+    color: currentcolor;
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, currentcolor 50%, transparent);
+    }
+  }
+}
+textarea {
+  resize: vertical;
+}
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+::-webkit-date-and-time-value {
+  min-height: 1lh;
+  text-align: inherit;
+}
+::-webkit-datetime-edit {
+  display: inline-flex;
+}
+::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+  padding-block: 0;
+}
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+  appearance: button;
+}
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+  height: auto;
+}
+[hidden]:where(:not([hidden='until-found'])) {
+  display: none !important;
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+.absolute {
+  position: absolute;
+}
+.fixed {
+  position: fixed;
+}
+.relative {
+  position: relative;
+}
+.sticky {
+  position: sticky;
+}
+.inset-0 {
+  inset: calc(var(--spacing) * 0);
+}
+.top-0 {
+  top: calc(var(--spacing) * 0);
+}
+.right-4 {
+  right: calc(var(--spacing) * 4);
+}
+.bottom-4 {
+  bottom: calc(var(--spacing) * 4);
+}
+.z-20 {
+  z-index: 20;
+}
+.z-50 {
+  z-index: 50;
+}
+.col-span-2 {
+  grid-column: span 2 / span 2;
+}
+.\!container {
+  width: 100% !important;
+  @media (width >= 40rem) {
+    max-width: 40rem !important;
+  }
+  @media (width >= 48rem) {
+    max-width: 48rem !important;
+  }
+  @media (width >= 64rem) {
+    max-width: 64rem !important;
+  }
+  @media (width >= 80rem) {
+    max-width: 80rem !important;
+  }
+  @media (width >= 96rem) {
+    max-width: 96rem !important;
+  }
+}
+.container {
+  width: 100%;
+  @media (width >= 40rem) {
+    max-width: 40rem;
+  }
+  @media (width >= 48rem) {
+    max-width: 48rem;
+  }
+  @media (width >= 64rem) {
+    max-width: 64rem;
+  }
+  @media (width >= 80rem) {
+    max-width: 80rem;
+  }
+  @media (width >= 96rem) {
+    max-width: 96rem;
+  }
+}
+.mx-auto {
+  margin-inline: auto;
+}
+.mt-0\.5 {
+  margin-top: calc(var(--spacing) * 0.5);
+}
+.mt-3 {
+  margin-top: calc(var(--spacing) * 3);
+}
+.mt-4 {
+  margin-top: calc(var(--spacing) * 4);
+}
+.mb-1 {
+  margin-bottom: calc(var(--spacing) * 1);
+}
+.mb-1\.5 {
+  margin-bottom: calc(var(--spacing) * 1.5);
+}
+.mb-2 {
+  margin-bottom: calc(var(--spacing) * 2);
+}
+.mb-3 {
+  margin-bottom: calc(var(--spacing) * 3);
+}
+.block {
+  display: block;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.inline-block {
+  display: inline-block;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.h-3\.5 {
+  height: calc(var(--spacing) * 3.5);
+}
+.h-4 {
+  height: calc(var(--spacing) * 4);
+}
+.h-5 {
+  height: calc(var(--spacing) * 5);
+}
+.h-6 {
+  height: calc(var(--spacing) * 6);
+}
+.h-7 {
+  height: calc(var(--spacing) * 7);
+}
+.max-h-\[250px\] {
+  max-height: 250px;
+}
+.max-h-\[420px\] {
+  max-height: 420px;
+}
+.min-h-\[64px\] {
+  min-height: 64px;
+}
+.min-h-\[340px\] {
+  min-height: 340px;
+}
+.min-h-screen {
+  min-height: 100vh;
+}
+.w-1\/2 {
+  width: calc(1/2 * 100%);
+}
+.w-3\.5 {
+  width: calc(var(--spacing) * 3.5);
+}
+.w-4 {
+  width: calc(var(--spacing) * 4);
+}
+.w-5 {
+  width: calc(var(--spacing) * 5);
+}
+.w-7 {
+  width: calc(var(--spacing) * 7);
+}
+.w-11 {
+  width: calc(var(--spacing) * 11);
+}
+.w-full {
+  width: 100%;
+}
+.max-w-6xl {
+  max-width: var(--container-6xl);
+}
+.max-w-full {
+  max-width: 100%;
+}
+.min-w-\[46px\] {
+  min-width: 46px;
+}
+.min-w-\[58px\] {
+  min-width: 58px;
+}
+.flex-1 {
+  flex: 1;
+}
+.shrink-0 {
+  flex-shrink: 0;
+}
+.translate-y-24 {
+  --tw-translate-y: calc(var(--spacing) * 24);
+  translate: var(--tw-translate-x) var(--tw-translate-y);
+}
+.scale-105 {
+  --tw-scale-x: 105%;
+  --tw-scale-y: 105%;
+  --tw-scale-z: 105%;
+  scale: var(--tw-scale-x) var(--tw-scale-y);
+}
+.transform {
+  transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.resize {
+  resize: both;
+}
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-cols-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.grid-cols-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-center {
+  align-items: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-center {
+  justify-content: center;
+}
+.gap-1 {
+  gap: calc(var(--spacing) * 1);
+}
+.gap-1\.5 {
+  gap: calc(var(--spacing) * 1.5);
+}
+.gap-2 {
+  gap: calc(var(--spacing) * 2);
+}
+.gap-2\.5 {
+  gap: calc(var(--spacing) * 2.5);
+}
+.gap-3 {
+  gap: calc(var(--spacing) * 3);
+}
+.gap-5 {
+  gap: calc(var(--spacing) * 5);
+}
+.space-y-3 {
+  :where(& > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+}
+.space-y-4 {
+  :where(& > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+}
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-x-auto {
+  overflow-x: auto;
+}
+.rounded {
+  border-radius: 0.25rem;
+}
+.rounded-2xl {
+  border-radius: var(--radius-2xl);
+}
+.rounded-3xl {
+  border-radius: var(--radius-3xl);
+}
+.rounded-full {
+  border-radius: calc(infinity * 1px);
+}
+.rounded-lg {
+  border-radius: var(--radius-lg);
+}
+.rounded-md {
+  border-radius: var(--radius-md);
+}
+.rounded-xl {
+  border-radius: var(--radius-xl);
+}
+.border {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+.border-2 {
+  border-style: var(--tw-border-style);
+  border-width: 2px;
+}
+.border-t {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+}
+.border-b {
+  border-bottom-style: var(--tw-border-style);
+  border-bottom-width: 1px;
+}
+.border-amber-200 {
+  border-color: var(--color-amber-200);
+}
+.border-amber-300 {
+  border-color: var(--color-amber-300);
+}
+.border-amber-500 {
+  border-color: var(--color-amber-500);
+}
+.border-rose-200 {
+  border-color: var(--color-rose-200);
+}
+.border-slate-100 {
+  border-color: var(--color-slate-100);
+}
+.border-slate-200 {
+  border-color: var(--color-slate-200);
+}
+.border-slate-300 {
+  border-color: var(--color-slate-300);
+}
+.border-slate-700 {
+  border-color: var(--color-slate-700);
+}
+.border-slate-800 {
+  border-color: var(--color-slate-800);
+}
+.bg-amber-50 {
+  background-color: var(--color-amber-50);
+}
+.bg-amber-200 {
+  background-color: var(--color-amber-200);
+}
+.bg-amber-400 {
+  background-color: var(--color-amber-400);
+}
+.bg-amber-500 {
+  background-color: var(--color-amber-500);
+}
+.bg-amber-600 {
+  background-color: var(--color-amber-600);
+}
+.bg-emerald-600 {
+  background-color: var(--color-emerald-600);
+}
+.bg-indigo-600 {
+  background-color: var(--color-indigo-600);
+}
+.bg-rose-50 {
+  background-color: var(--color-rose-50);
+}
+.bg-slate-50 {
+  background-color: var(--color-slate-50);
+}
+.bg-slate-100 {
+  background-color: var(--color-slate-100);
+}
+.bg-slate-100\/90 {
+  background-color: color-mix(in srgb, oklch(96.8% 0.007 247.896) 90%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--color-slate-100) 90%, transparent);
+  }
+}
+.bg-slate-200 {
+  background-color: var(--color-slate-200);
+}
+.bg-slate-200\/70 {
+  background-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 70%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--color-slate-200) 70%, transparent);
+  }
+}
+.bg-slate-800 {
+  background-color: var(--color-slate-800);
+}
+.bg-slate-900 {
+  background-color: var(--color-slate-900);
+}
+.bg-white {
+  background-color: var(--color-white);
+}
+.bg-gradient-to-b {
+  --tw-gradient-position: to bottom in oklab;
+  background-image: linear-gradient(var(--tw-gradient-stops));
+}
+.from-slate-50\/80 {
+  --tw-gradient-from: color-mix(in srgb, oklch(98.4% 0.003 247.858) 80%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    --tw-gradient-from: color-mix(in oklab, var(--color-slate-50) 80%, transparent);
+  }
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+.to-amber-50\/40 {
+  --tw-gradient-to: color-mix(in srgb, oklch(98.7% 0.022 95.277) 40%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    --tw-gradient-to: color-mix(in oklab, var(--color-amber-50) 40%, transparent);
+  }
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+.p-0\.5 {
+  padding: calc(var(--spacing) * 0.5);
+}
+.p-2 {
+  padding: calc(var(--spacing) * 2);
+}
+.p-2\.5 {
+  padding: calc(var(--spacing) * 2.5);
+}
+.p-4 {
+  padding: calc(var(--spacing) * 4);
+}
+.px-1 {
+  padding-inline: calc(var(--spacing) * 1);
+}
+.px-1\.5 {
+  padding-inline: calc(var(--spacing) * 1.5);
+}
+.px-2 {
+  padding-inline: calc(var(--spacing) * 2);
+}
+.px-2\.5 {
+  padding-inline: calc(var(--spacing) * 2.5);
+}
+.px-3 {
+  padding-inline: calc(var(--spacing) * 3);
+}
+.px-3\.5 {
+  padding-inline: calc(var(--spacing) * 3.5);
+}
+.px-4 {
+  padding-inline: calc(var(--spacing) * 4);
+}
+.py-0\.5 {
+  padding-block: calc(var(--spacing) * 0.5);
+}
+.py-1 {
+  padding-block: calc(var(--spacing) * 1);
+}
+.py-1\.5 {
+  padding-block: calc(var(--spacing) * 1.5);
+}
+.py-2 {
+  padding-block: calc(var(--spacing) * 2);
+}
+.py-2\.5 {
+  padding-block: calc(var(--spacing) * 2.5);
+}
+.py-3 {
+  padding-block: calc(var(--spacing) * 3);
+}
+.py-4 {
+  padding-block: calc(var(--spacing) * 4);
+}
+.py-5 {
+  padding-block: calc(var(--spacing) * 5);
+}
+.pt-1 {
+  padding-top: calc(var(--spacing) * 1);
+}
+.pt-3 {
+  padding-top: calc(var(--spacing) * 3);
+}
+.pb-3 {
+  padding-bottom: calc(var(--spacing) * 3);
+}
+.text-center {
+  text-align: center;
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+.text-2xl {
+  font-size: var(--text-2xl);
+  line-height: var(--tw-leading, var(--text-2xl--line-height));
+}
+.text-base {
+  font-size: var(--text-base);
+  line-height: var(--tw-leading, var(--text-base--line-height));
+}
+.text-sm {
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
+}
+.text-xs {
+  font-size: var(--text-xs);
+  line-height: var(--tw-leading, var(--text-xs--line-height));
+}
+.text-\[11px\] {
+  font-size: 11px;
+}
+.leading-none {
+  --tw-leading: 1;
+  line-height: 1;
+}
+.font-bold {
+  --tw-font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-bold);
+}
+.font-medium {
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+}
+.font-semibold {
+  --tw-font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold);
+}
+.tracking-wider {
+  --tw-tracking: var(--tracking-wider);
+  letter-spacing: var(--tracking-wider);
+}
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+.text-amber-500 {
+  color: var(--color-amber-500);
+}
+.text-amber-600 {
+  color: var(--color-amber-600);
+}
+.text-amber-700 {
+  color: var(--color-amber-700);
+}
+.text-amber-800 {
+  color: var(--color-amber-800);
+}
+.text-amber-950 {
+  color: var(--color-amber-950);
+}
+.text-emerald-600 {
+  color: var(--color-emerald-600);
+}
+.text-emerald-700 {
+  color: var(--color-emerald-700);
+}
+.text-rose-500 {
+  color: var(--color-rose-500);
+}
+.text-rose-600 {
+  color: var(--color-rose-600);
+}
+.text-rose-700 {
+  color: var(--color-rose-700);
+}
+.text-slate-400 {
+  color: var(--color-slate-400);
+}
+.text-slate-500 {
+  color: var(--color-slate-500);
+}
+.text-slate-600 {
+  color: var(--color-slate-600);
+}
+.text-slate-700 {
+  color: var(--color-slate-700);
+}
+.text-slate-800 {
+  color: var(--color-slate-800);
+}
+.text-slate-900 {
+  color: var(--color-slate-900);
+}
+.text-white {
+  color: var(--color-white);
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.accent-amber-500 {
+  accent-color: var(--color-amber-500);
+}
+.opacity-0 {
+  opacity: 0%;
+}
+.shadow-sm {
+  --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+.shadow-xl {
+  --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+.ring-2 {
+  --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+.ring-amber-500 {
+  --tw-ring-color: var(--color-amber-500);
+}
+.drop-shadow {
+  --tw-drop-shadow-size: drop-shadow(0 1px 2px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.1))) drop-shadow(0 1px 1px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.06)));
+  --tw-drop-shadow: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow( 0 1px 1px rgb(0 0 0 / 0.06));
+  filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+}
+.drop-shadow-md {
+  --tw-drop-shadow-size: drop-shadow(0 3px 3px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.12)));
+  --tw-drop-shadow: drop-shadow(var(--drop-shadow-md));
+  filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+}
+.filter {
+  filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+}
+.transition {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, visibility, content-visibility, overlay, pointer-events;
+  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration, var(--default-transition-duration));
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration, var(--default-transition-duration));
+}
+.duration-300 {
+  --tw-duration: 300ms;
+  transition-duration: 300ms;
+}
+.ease-out {
+  --tw-ease: var(--ease-out);
+  transition-timing-function: var(--ease-out);
+}
+.select-none {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.peer-checked\:bg-amber-500 {
+  &:is(:where(.peer):checked ~ *) {
+    background-color: var(--color-amber-500);
+  }
+}
+.peer-focus\:outline-none {
+  &:is(:where(.peer):focus ~ *) {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+}
+.after\:absolute {
+  &::after {
+    content: var(--tw-content);
+    position: absolute;
+  }
+}
+.after\:top-\[2px\] {
+  &::after {
+    content: var(--tw-content);
+    top: 2px;
+  }
+}
+.after\:left-\[2px\] {
+  &::after {
+    content: var(--tw-content);
+    left: 2px;
+  }
+}
+.after\:h-5 {
+  &::after {
+    content: var(--tw-content);
+    height: calc(var(--spacing) * 5);
+  }
+}
+.after\:w-5 {
+  &::after {
+    content: var(--tw-content);
+    width: calc(var(--spacing) * 5);
+  }
+}
+.after\:rounded-full {
+  &::after {
+    content: var(--tw-content);
+    border-radius: calc(infinity * 1px);
+  }
+}
+.after\:border {
+  &::after {
+    content: var(--tw-content);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+}
+.after\:border-slate-300 {
+  &::after {
+    content: var(--tw-content);
+    border-color: var(--color-slate-300);
+  }
+}
+.after\:bg-white {
+  &::after {
+    content: var(--tw-content);
+    background-color: var(--color-white);
+  }
+}
+.after\:transition-all {
+  &::after {
+    content: var(--tw-content);
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+}
+.peer-checked\:after\:translate-x-full {
+  &:is(:where(.peer):checked ~ *) {
+    &::after {
+      content: var(--tw-content);
+      --tw-translate-x: 100%;
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
+  }
+}
+.peer-checked\:after\:border-white {
+  &:is(:where(.peer):checked ~ *) {
+    &::after {
+      content: var(--tw-content);
+      border-color: var(--color-white);
+    }
+  }
+}
+.hover\:bg-amber-50 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-amber-50);
+    }
+  }
+}
+.hover\:bg-amber-100 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-amber-100);
+    }
+  }
+}
+.hover\:bg-amber-600 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-amber-600);
+    }
+  }
+}
+.hover\:bg-amber-700 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-amber-700);
+    }
+  }
+}
+.hover\:bg-emerald-700 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-emerald-700);
+    }
+  }
+}
+.hover\:bg-indigo-700 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-indigo-700);
+    }
+  }
+}
+.hover\:bg-rose-50 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-rose-50);
+    }
+  }
+}
+.hover\:bg-rose-100 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-rose-100);
+    }
+  }
+}
+.hover\:bg-slate-50 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-slate-50);
+    }
+  }
+}
+.hover\:bg-slate-200 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-slate-200);
+    }
+  }
+}
+.hover\:bg-slate-300 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-slate-300);
+    }
+  }
+}
+.hover\:bg-slate-700 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-slate-700);
+    }
+  }
+}
+.hover\:text-amber-600 {
+  &:hover {
+    @media (hover: hover) {
+      color: var(--color-amber-600);
+    }
+  }
+}
+.hover\:text-rose-600 {
+  &:hover {
+    @media (hover: hover) {
+      color: var(--color-rose-600);
+    }
+  }
+}
+.hover\:text-slate-900 {
+  &:hover {
+    @media (hover: hover) {
+      color: var(--color-slate-900);
+    }
+  }
+}
+.hover\:underline {
+  &:hover {
+    @media (hover: hover) {
+      text-decoration-line: underline;
+    }
+  }
+}
+.focus\:ring-2 {
+  &:focus {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+}
+.focus\:ring-amber-400 {
+  &:focus {
+    --tw-ring-color: var(--color-amber-400);
+  }
+}
+.focus\:outline-none {
+  &:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+}
+.active\:scale-95 {
+  &:active {
+    --tw-scale-x: 95%;
+    --tw-scale-y: 95%;
+    --tw-scale-z: 95%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+}
+.sm\:ml-auto {
+  @media (width >= 40rem) {
+    margin-left: auto;
+  }
+}
+.sm\:block {
+  @media (width >= 40rem) {
+    display: block;
+  }
+}
+.sm\:flex {
+  @media (width >= 40rem) {
+    display: flex;
+  }
+}
+.sm\:inline {
+  @media (width >= 40rem) {
+    display: inline;
+  }
+}
+.sm\:min-h-\[400px\] {
+  @media (width >= 40rem) {
+    min-height: 400px;
+  }
+}
+.sm\:flex-none {
+  @media (width >= 40rem) {
+    flex: none;
+  }
+}
+.sm\:flex-nowrap {
+  @media (width >= 40rem) {
+    flex-wrap: nowrap;
+  }
+}
+.sm\:gap-2 {
+  @media (width >= 40rem) {
+    gap: calc(var(--spacing) * 2);
+  }
+}
+.sm\:gap-6 {
+  @media (width >= 40rem) {
+    gap: calc(var(--spacing) * 6);
+  }
+}
+.sm\:p-6 {
+  @media (width >= 40rem) {
+    padding: calc(var(--spacing) * 6);
+  }
+}
+.sm\:px-4 {
+  @media (width >= 40rem) {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+}
+.sm\:py-2 {
+  @media (width >= 40rem) {
+    padding-block: calc(var(--spacing) * 2);
+  }
+}
+.sm\:text-3xl {
+  @media (width >= 40rem) {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+}
+.sm\:text-lg {
+  @media (width >= 40rem) {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+}
+.sm\:text-sm {
+  @media (width >= 40rem) {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+}
+.lg\:col-span-5 {
+  @media (width >= 64rem) {
+    grid-column: span 5 / span 5;
+  }
+}
+.lg\:col-span-7 {
+  @media (width >= 64rem) {
+    grid-column: span 7 / span 7;
+  }
+}
+.lg\:grid-cols-12 {
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-content {
+  syntax: "*";
+  initial-value: "";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-duration: initial;
+      --tw-ease: initial;
+      --tw-content: "";
+    }
+  }
+}
+
+</style>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Płynne przejścia elementów SVG fletu */
+        .flute-hole {
+            transition: fill 0.15s ease, stroke 0.15s ease, transform 0.15s ease;
+        }
+        /* Animacja dmuchnięcia przy wylocie powietrza (czarze głosowej) */
+        @keyframes blowStream {
+            0% {
+                opacity: 0.95;
+                transform: translateY(-6px) scale(0.85);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(18px) scale(1.25);
+            }
+        }
+        @keyframes labiumAir {
+            0% {
+                opacity: 0.9;
+                transform: scale(0.75);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.35);
+            }
+        }
+        @keyframes flutePulse {
+            0% {
+                filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.75));
+            }
+            100% {
+                filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.12));
+            }
+        }
+        .animate-blow-stream {
+            animation: blowStream 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .animate-labium-air {
+            animation: labiumAir 0.45s ease-out forwards;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .flute-blow-pulse {
+            animation: flutePulse 0.45s ease-out;
+        }
+        /* Stylizacja paska przewijania nut */
+        .note-track::-webkit-scrollbar {
+            height: 8px;
+        }
+        .note-track::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 9999px;
+        }
+        .note-track::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        .note-track::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        /* Responsywność dla WSZYSTKICH ekranów poziomych (telefon, tablet, pełny ekran komputera) */
+        @media (orientation: landscape), (min-width: 900px) {
+            body {
+                height: 100dvh;
+                height: 100vh;
+                overflow: hidden;
+            }
+            header {
+                height: 44px;
+                display: flex;
+                align-items: center;
+            }
+            header .header-inner {
+                padding-top: 0.25rem !important;
+                padding-bottom: 0.25rem !important;
+            }
+            main {
+                flex-direction: row !important;
+                align-items: stretch !important;
+                height: calc(100dvh - 44px);
+                height: calc(100vh - 44px);
+                max-width: 100% !important;
+                overflow: hidden;
+                padding: 0.65rem 0.85rem !important;
+                gap: 0.85rem !important;
+            }
+            #flute-display-card {
+                flex: 0 0 clamp(270px, 32vw, 370px);
+                max-width: 370px;
+                height: 100%;
+                min-height: 0;
+                justify-content: space-between;
+                padding: 0.75rem !important;
+            }
+            #flute-canvas-wrapper {
+                min-height: 0 !important;
+                flex: 1;
+                width: 100%;
+                padding: 0.35rem !important;
+                overflow: hidden;
+            }
+            #flute-svg {
+                max-height: 100% !important;
+                max-width: 100% !important;
+                width: auto !important;
+                height: auto !important;
+            }
+            #flute-display-card > div:last-child {
+                margin-top: 0.45rem !important;
+                gap: 0.65rem !important;
+                font-size: 11px !important;
+            }
+            #right-side-scroll {
+                flex: 1;
+                min-width: 0;
+                height: 100%;
+                overflow-y: auto;
+                padding-right: 0.35rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.85rem;
+            }
+            /* Wszystkie główne przyciski sterowania w jednym wierszu w trybie poziomym */
+            #playback-buttons-row {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            #playback-buttons-row > button,
+            #playback-buttons-row > div {
+                flex: 1 1 0%;
+                min-width: 0;
+            }
+            #playback-buttons-row > div {
+                flex: 1.4 1 0%;
+                margin-left: 0 !important;
+            }
+            #playback-buttons-row button {
+                padding-left: 0.65rem;
+                padding-right: 0.65rem;
+                white-space: nowrap;
+            }
+            footer {
+                display: none;
+            }
+        }
+
+    .extra-panel{background:white;border:1px solid #cbd5e1;border-radius:16px;padding:14px;display:grid;gap:8px}.extra-panel h2{font-weight:700;font-size:1.15rem}.extra-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.extra-panel button,.extra-panel select,.extra-panel input:not([type=checkbox]){border:1px solid #94a3b8;border-radius:8px;padding:6px 9px;background:#f8fafc;color:#172033}.extra-panel button:hover{background:#fef3c7}label:focus-within{outline:2px solid #1d4ed8;outline-offset:2px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #1d4ed8!important;outline-offset:3px}.text-slate-400{color:#536175!important}.text-amber-700{color:#92400e!important}.bg-amber-400.text-white,.bg-amber-500.text-white,.bg-emerald-600.text-white{color:#111827!important}.bg-emerald-600.text-white{background:#86efac!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}} @media(max-width:850px),(max-height:480px){body{height:auto!important;overflow:auto!important}header{height:auto!important;position:static!important}header .header-inner{flex-wrap:wrap}main{height:auto!important;overflow:visible!important;flex-direction:column!important}#flute-display-card{max-width:none!important;width:100%;height:auto!important;flex:auto!important}#right-side-scroll{height:auto!important;overflow:visible!important}#playback-buttons-row{flex-wrap:wrap!important}footer{display:block!important}}
+    </style>
+
+<style>
+#flute-display-card{padding:4px!important;gap:0;min-width:0}
+#flute-note-layout{display:flex;align-items:stretch;gap:2px;width:100%;flex:1;min-height:0;padding:2px;background:linear-gradient(to bottom,#f8fafc,#fffbeb66);border:1px solid #f1f5f9;border-radius:16px;overflow:hidden}
+#flute-note-layout #flute-canvas-wrapper{flex:1 1 0;min-width:0;min-height:0!important;width:auto;height:auto;padding:0!important;border:0;background:none!important;border-radius:0;overflow:hidden;position:relative}
+#flute-svg{display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;position:absolute;inset:0}
+#current-note-side{flex:0 0 clamp(80px,7vw,100px);min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;text-align:center;padding:2px}
+#current-note-side>div:first-child{display:flex;flex-direction:column;padding:8px 3px;gap:6px} #current-note-side button{align-self:center} #current-note-display{overflow-wrap:anywhere;font-size:clamp(1.3rem,3vw,2rem)} .note-side-description{overflow-wrap:anywhere;font-size:12px} .note-side-description>div:last-child{display:none}
+#flute-display-card>div:last-child{margin-top:3px!important;gap:5px!important;font-size:11px!important}
+#right-side-scroll>section:first-child{min-width:0} #staff-wrap{max-width:100%;min-width:0}
+@media (min-width:851px) and (min-height:481px) and (orientation:landscape), (min-width:900px) and (min-height:481px){#flute-display-card{flex:0 0 clamp(300px,calc((100vh - 70px)*0.43 + 104px),46vw);max-width:46vw;height:100%;min-height:0}}
+@media(max-width:850px),(max-height:480px){#flute-note-layout{flex:none;height:clamp(340px,78dvh,780px)} #current-note-side{flex-basis:88px}}
+#flute-note-layout[data-horizontal="true"]{flex-direction:column} #flute-note-layout[data-horizontal="true"] #current-note-side{flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;padding:2px;gap:8px} #flute-note-layout[data-horizontal="true"] #current-note-side>div:first-child{flex-direction:row;align-items:center;padding:5px 8px}
+</style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Górny pasek nawigacyjny (kompaktowy pojedynczy wiersz) -->
+    <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-20">
+        <div class="header-inner w-full max-w-full mx-auto px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2">
+            <!-- Logo i tytuł w jednej linii -->
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="w-7 h-7 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                    </svg>
+                </div>
+                <h1 class="font-display text-base sm:text-lg font-bold text-slate-900 leading-none">FletMistrz 2.6</h1>
+            </div>
+
+            <!-- Szybkie przełączniki: System palcowania i Dźwięk -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Wybór systemu -->
+                <div class="bg-slate-100 p-0.5 rounded-lg flex items-center border border-slate-200" role="group" aria-label="System chwytów">
+                    <button id="btn-sys-german" onclick="setSystem('german')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition bg-amber-500 text-white shadow-sm">
+                        System niemiecki
+                    </button>
+                    <button id="btn-sys-baroque" onclick="setSystem('baroque')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition text-slate-600 hover:text-slate-900">
+                        System barokowy
+                    </button>
+                </div>
+
+                <!-- Przycisk wyciszenia dźwięku -->
+                <button id="btn-mute" onclick="toggleMute()" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-1 text-xs font-medium shadow-sm transition" title="Włącz lub wycisz dźwięk fletu">
+                    <span id="mute-icon">
+                        <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                        </svg>
+                    </span>
+                    <span id="mute-label" class="hidden sm:inline">Dźwięk WŁ.</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Powiadomienie (zamiast alert()) -->
+    <div id="toast-box" class="fixed bottom-4 right-4 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toast-content" class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 border border-slate-700">
+            <span id="toast-text" role="status">Komunikat</span>
+        </div>
+    </div>
+
+    <!-- Główna zawartość: Główny widok skoncentrowany na flecie oraz ścieżce nut -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 flex flex-col gap-5">
+        
+        <!-- LEWA / GÓRNA KARTA: CENTRALNY WIDOK FLETU (zawsze widoczny w całości) -->
+        <section id="flute-display-card" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 flex flex-col items-center justify-center">
+            <div id="flute-note-layout">
+            <div id="flute-canvas-wrapper" class="w-full flex items-center justify-center py-3 px-2 min-h-[340px] sm:min-h-[400px] bg-gradient-to-b from-slate-50/80 to-amber-50/40 rounded-2xl border border-slate-100">
+                <!-- SVG generowane dynamicznie przez JS -->
+                <svg id="flute-svg" role="img" class="max-w-full max-h-[420px] select-none drop-shadow-md" viewBox="0 0 260 560"></svg>
+            </div>
+
+<div id="current-note-side" class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-2xl bg-amber-50 border border-amber-200 flex items-center gap-3">
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Aktualna nuta</div>
+                                <div id="current-note-display" aria-live="polite" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 leading-none mt-0.5">G1</div>
+                            </div>
+                            <button onclick="playCurrentNoteSound()" class="p-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition active:scale-95" title="Posłuchaj tego dźwięku">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="note-side-description">
+                            <div id="current-note-desc" class="text-sm font-semibold text-slate-700">sol razkreślne</div>
+                            <div class="text-xs text-slate-400">Kliknij przycisk odtwarzania, aby odsłuchać</div>
+                        </div>
+                    </div>
+            </div>
+            <p id="finger-description" class="sr-only"></p>
+<!-- Legenda otworów bezpośrednio pod fletem -->
+            <div class="w-full mt-3 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs font-medium text-slate-600">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-3.5 h-3.5 rounded-full bg-slate-800 border-2 border-slate-800 inline-block"></span>
+                    <span>Zakryty</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-700 inline-block"></span>
+                    <span>Otwarty</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-800 inline-block overflow-hidden relative bg-white">
+                        <span class="absolute inset-0 w-1/2 bg-slate-800"></span>
+                    </span>
+                    <span>Częściowo zakryty / podwójny</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRAWA / DOLNA KOLUMNA: Panel nut, utworu, sterowania i ustawień -->
+        <div id="right-side-scroll" class="flex-1 flex flex-col gap-5">
+
+            <!-- KARTA UTWORU, AKTUALNEJ NUTY I STEROWANIA -->
+            <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+<!-- ŚCIEŻKA NUTOWA UTWORU -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold mb-2">
+                        <span id="song-title-display" class="text-emerald-700 text-sm font-bold">Utwór: Cicha noc</span>
+                        <span id="song-progress-text" class="text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-lg">Nuta 1 / 24</span>
+                    </div>
+                    <h2 class="text-xs font-bold text-slate-600 mb-2">Zapis literowy</h2><p id="letter-notation-hint" class="text-xs text-slate-600 mb-2">Wielkie litery – niższe dźwięki, małe litery – wyższe dźwięki.</p><div id="note-track" class="note-track flex items-center gap-2 overflow-x-auto p-2.5 rounded-2xl bg-slate-100/90 border border-slate-200 min-h-[64px]">
+                        <!-- Nuty generowane dynamicznie przez JS -->
+                    </div>
+                </div>
+
+                <div class="extra-panel"><div class="extra-row"><label>Widok <select id="notation-mode" onchange="renderStaff()"><option value="mixed">Mieszany</option><option value="staff">Pięciolinia</option><option value="letters">Literowy</option></select></label><span id="meter-info"></span><label><input id="count-in" type="checkbox"> Odlicz przed startem</label></div><h2 class="text-xs font-bold text-slate-600">Zapis nutowy</h2><div id="staff-wrap" style="overflow-x:auto"><svg id="staff" role="img" aria-label="Zapis nutowy" height="155"></svg></div><small>Zapis dla fletu sopranowego brzmi oktawę wyżej (klucz wiolinowy 8). C1 = zapisane c¹, brzmi c².</small></div>
+                <!-- PASEK STEROWANIA GRĄ (Ręczny + Automatyczny) -->
+                <div class="flex flex-col gap-2.5 pt-1">
+                    <!-- Główny rząd przycisków: w poziomie (landscape) i na tabletach wszystkie 4 w jednym wierszu -->
+                    <div id="playback-buttons-row" class="grid grid-cols-2 sm:flex sm:flex-nowrap items-center gap-2">
+                        <button onclick="prevSongNote()" class="px-3 py-2.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 border border-slate-200 transition active:scale-95" title="Skrót: Strzałka w lewo">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                            <span class="truncate">Poprzednia</span>
+                        </button>
+                        <button onclick="nextSongNote()" class="px-3 py-2.5 sm:py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95" title="Skrót: Spacja lub Strzałka w prawo">
+                            <span class="truncate">Następna</span>
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+
+                        <!-- Przycisk Odtwarzaj / Pauza + Stop -->
+                        <div class="col-span-2 sm:ml-auto flex items-center gap-2">
+                            <button id="btn-auto-play" onclick="toggleAutoPlay()" class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
+                                <svg id="icon-play" class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                                </svg>
+                                <svg id="icon-pause" class="w-4 h-4 shrink-0 hidden" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/>
+                                </svg>
+                                <span id="text-auto-play" class="truncate">Odtwarzaj</span>
+                            </button>
+
+                            <button onclick="stopAutoPlay()" aria-label="Zatrzymaj" class="shrink-0 px-3 py-2.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 transition active:scale-95" title="Zatrzymaj i wróć na początek">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <rect x="5" y="5" width="10" height="10" rx="1.5"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Drugi rząd: Tempo (BPM) i metronom z wygodnym suwakiem na telefon -->
+                    <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2 rounded-2xl border border-slate-200">
+                        <div class="flex items-center gap-2.5 flex-1">
+                            <label for="bpm-slider" class="text-xs font-bold text-slate-600 whitespace-nowrap min-w-[58px]">
+                                <span id="bpm-value">75</span> BPM
+                            </label>
+                            <input type="range" id="bpm-slider" aria-label="Tempo w BPM" min="40" max="160" value="75" oninput="updateBpm(this.value)" class="w-full accent-amber-500 cursor-pointer">
+                        </div>
+
+                        <button id="btn-metronome" onclick="toggleMetronome()" class="px-2.5 py-1.5 rounded-xl bg-white text-slate-400 border border-slate-200 hover:text-amber-600 transition flex items-center gap-1 text-xs font-semibold shrink-0" title="Klik metronomu">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Metronom</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="song-picker" style="border-top:1px solid #e2e8f0;padding-top:12px"><h2 class="text-sm font-bold text-slate-700 mb-2">Wybór utworu</h2><!-- Wybór melodii, wczytanie .txt i kreator własnego utworu -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="preset-songs" aria-label="Wybierz utwór" onchange="loadPresetSong(this.value)" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                            <option value="cicha" selected>🎄 Cicha noc</option>
+                            <option value="kotek">🐱 Wlazł kotek na płotek</option>
+                            <option value="oda">🎶 Oda do radości</option>
+                            <option value="janie">🔔 Panie Janie</option>
+                            <option value="stolat">🎂 Sto lat</option>
+                            <option value="kurki">🐔 Kurki trzy</option>
+                            <option value="lulajze">⭐ Lulajże, Jezuniu</option>
+                        </select>
+
+                        <label class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold cursor-pointer transition flex items-center gap-1.5" title="Wczytaj plik tekstowy .txt z utworem">
+                            <span>📂 Wczytaj .txt</span>
+                            <input type="file" accept=".txt" onchange="handleFileUpload(event)" class="hidden">
+                        </label>
+
+                        <button onclick="toggleEditor()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5" title="Stwórz lub edytuj utwór">
+                            <span>➕ Własny utwór</span>
+                        </button>
+                    </div></div>
+                <!-- Ukryty / rozwijany kreator i edytor własnego utworu -->
+                <div id="song-editor-box" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold text-slate-800">Tworzenie i edycja własnego utworu</span>
+                        <button onclick="clearCustomEditor()" class="text-xs font-semibold text-rose-600 hover:underline">Wyczyść pola</button>
+                    </div>
+
+                    <!-- Nazwa własnego utworu -->
+                    <div>
+                        <label for="custom-song-title" class="text-xs font-semibold text-slate-600 block mb-1">Tytuł utworu:</label>
+                        <input type="text" id="custom-song-title" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="Np. Moja pierwsza melodia">
+                    </div>
+
+                    <label>Wartość rytmiczna <select id="editor-beats"><option value="0.25">Szesnastka</option><option value="0.5">Ósemka</option><option value="1" selected>Ćwierćnuta</option><option value="1.5">Ćwierćnuta z kropką</option><option value="2">Półnuta</option><option value="3">Półnuta z kropką</option><option value="4">Cała nuta</option></select></label><p class="text-xs">Zapis: G1:0.5 A1:2 -:1. Domyślnie ćwierćnuta. Metrum wpisz w osobnym wierszu np. @meter 3/4.</p>
+<!-- Klawiatura ekranowa z przyciskami nut do wygodnego dopisywania -->
+                    <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Wstaw nutę przyciskiem (z odsłuchem):</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="appendNoteToEditor('-')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition active:scale-95">
+                                    + Pauza (-)
+                                </button>
+                                <button type="button" onclick="removeLastNoteFromEditor()" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition active:scale-95" title="Usuń ostatnią wpisaną nutę">
+                                    ⌫ Cofnij
+                                </button>
+                            </div>
+                        </div>
+                        <div id="editor-onscreen-keys" class="flex flex-wrap gap-1.5">
+                            <!-- Przyciski nut generowane dynamicznie w JS -->
+                        </div>
+                    </div>
+
+                    <!-- Pole tekstowe na litery nut (do pisania z klawiatury urządzenia lub edycji) -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                            <label for="song-textarea" class="text-xs font-semibold text-slate-600">Zapis nutowy (wpisz z klawiatury lub klikaj przyciski powyżej):</label>
+                            <span class="text-[11px] text-slate-400">Oddzielaj spacją, np. <code class="bg-white px-1 rounded border">G1 A1 G1 E1</code></span>
+                        </div>
+                        <textarea id="song-textarea" rows="3" class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="G1 A1 G1 E1 -"></textarea>
+                    </div>
+
+                    <!-- Przyciski akcji: Uruchom, Zapisz na liście, Pobierz .txt -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <button type="button" onclick="toggleEditor()" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">
+                            Zamknij
+                        </button>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="saveSongToBrowserList()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition flex items-center gap-1.5">
+                                <span>💾 Zapisz na liście</span>
+                            </button>
+                            <button type="button" onclick="downloadCustomSongTxt()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition flex items-center gap-1.5">
+                                <span>📥 Pobierz .txt</span>
+                            </button>
+                            <button type="button" onclick="applyCustomSong()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                                ▶ Zagraj teraz
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="extra-panel"><h2>Trening i biblioteka</h2><div class="extra-row"><button onclick="startMic()" id="mic-start">🎙 Rozpoznawaj moją grę</button><button onclick="stopMic()">Wyłącz mikrofon</button><button onclick="skipPracticeRest()">Pomiń pauzę</button><button onclick="resetPractice()">Reset wyników</button></div><p id="mic-status" role="status">Mikrofon wyłączony. Dźwięk analizowany lokalnie, bez nagrywania.</p><p id="practice-score">Poprawne: 0</p><div class="extra-row"><label>Ćwiczenie <select id="lesson"><option value="G1 A1 H1 A1 G1">Sol–la–si</option><option value="C1 D1 E1 F1 G1 A1 H1 C2">Gama C</option><option value="G1:0.5 A1:0.5 H1:2 -:1 A1 G1:2">Rytm</option></select></label><button onclick="loadLesson()">Rozpocznij ćwiczenie</button><label>Od <input type="number" id="loop-start" min="1" value="1" style="width:65px"></label><label>Do <input type="number" id="loop-end" min="1" value="4" style="width:65px"></label><label><input type="checkbox" id="loop-on"> Powtarzaj fragment</label></div><div class="extra-row"><button onclick="deleteCustom()">Usuń wybrany własny utwór</button><label>Import MusicXML / MIDI <input type="file" accept=".xml,.musicxml,.mid,.midi" onchange="importMusic(this)"></label></div><small>Import uproszczony: jednogłosowa melodia w zakresie fletu. Wbudowane melodie są wersjami ćwiczeniowymi, nie wydaniami nutowymi. Chwyty według tabel Yamahy; na konkretnym modelu mogą występować różnice. Przy górnych dźwiękach kciuk uchyla otwór tylko nieznacznie.</small></section>
+<!-- DOLNA SEKCJA: Ustawienia widoku oraz Tabela pojedynczych nut -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                
+                <!-- Ustawienia widoku fletu (5 kolumn) -->
+                <section class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <h2 class="font-display text-base sm:text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                            </svg>
+                            Ustawienia widoku fletu
+                        </h2>
+
+                        <div class="space-y-3">
+                            <div><label for="letter-detail" class="text-xs font-semibold text-slate-500 block mb-1">Zapis literowy</label><select id="letter-detail" onchange="refreshLetterLabels()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700"><option value="simple" selected>Tylko litery (dla ucznia)</option><option value="full">Litery, oktawy i długości nut</option></select></div>
+                            <div>
+                                <label for="select-flute-model" class="text-xs font-semibold text-slate-500 block mb-1">Model fletu</label>
+                                <select id="select-flute-model" onchange="updateViewSettings()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700">
+                                    <option value="classic">Klasyczny – podwójne otwory</option>
+                                    <option value="school" selected>Szkolny – bordowy, pojedyncze otwory</option>
+                                </select>
+                                <p id="school-model-hint" class="text-xs text-slate-600 mt-1">Model zmienia wygląd diagramu. System chwytów wybierz zgodnie z rzeczywistym instrumentem. Półotwory mogą wymagać dostosowania zadęcia i palcowania.</p>
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold text-slate-500 block mb-1">Orientacja fletu na ekranie</label>
+                                <select id="select-orientation" aria-label="Orientacja fletu" onchange="updateViewSettings()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                                    <option value="vertical-bottom" selected>Pionowo (ustnik na dole)</option>
+                                    <option value="vertical">Pionowo (ustnik na górze)</option>
+                                    <option value="horizontal-left">Poziomo (ustnik po lewej)</option>
+                                    <option value="horizontal-right">Poziomo (ustnik po prawej)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs font-semibold text-slate-500 block mb-1">Perspektywa widoku</label>
+                                <select id="select-perspective" aria-label="Perspektywa" onchange="updateViewSettings()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                                    <option value="standard">Standardowa (diagram / grający)</option>
+                                    <option value="mirror">Lustrzana (widok na nauczyciela)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-700">Pokaż oznaczenia palców (L1–P4)</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="toggle-fingers" aria-label="Pokaż oznaczenia palców" checked onchange="updateViewSettings()" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Tabela pojedynczych nut (7 kolumn) -->
+                <section class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h2 class="font-display text-base sm:text-lg font-bold text-slate-800">Tabela pojedynczych nut</h2>
+                            <p class="text-xs text-slate-500">Kliknij literę nuty, aby podglądnąć jej chwyt na flecie powyżej</p>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">
+                            Notacja polska (H / B)
+                        </span>
+                    </div>
+
+                <!-- Oktawa 1 (razkreślna) -->
+                <div class="mb-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Oktawa razkreślna (dolna)</div>
+                    <div class="grid grid-cols-7 gap-1.5 mb-1.5">
+                        <button onclick="selectSingleNote('Cis1')" data-note="Cis1" class="note-btn py-1.5 px-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow-sm transition active:scale-95">Cis1</button>
+                        <button onclick="selectSingleNote('Dis1')" data-note="Dis1" class="note-btn py-1.5 px-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow-sm transition active:scale-95">Dis1</button>
+                        <div></div>
+                        <button onclick="selectSingleNote('Fis1')" data-note="Fis1" class="note-btn py-1.5 px-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow-sm transition active:scale-95">Fis1</button>
+                        <button onclick="selectSingleNote('Gis1')" data-note="Gis1" class="note-btn py-1.5 px-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow-sm transition active:scale-95">Gis1</button>
+                        <button onclick="selectSingleNote('B1')" data-note="B1" class="note-btn py-1.5 px-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow-sm transition active:scale-95">B1</button>
+                        <div></div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1.5">
+                        <button onclick="selectSingleNote('C1')" data-note="C1" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">C1</button>
+                        <button onclick="selectSingleNote('D1')" data-note="D1" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">D1</button>
+                        <button onclick="selectSingleNote('E1')" data-note="E1" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">E1</button>
+                        <button onclick="selectSingleNote('F1')" data-note="F1" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">F1</button>
+                        <button onclick="selectSingleNote('G1')" data-note="G1" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">G1</button>
+                        <button onclick="selectSingleNote('A1')" data-note="A1" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">A1</button>
+                        <button onclick="selectSingleNote('H1')" data-note="H1" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">H1</button>
+                    </div>
+                </div>
+
+                <!-- Oktawa 2 (dwukreślna) -->
+                <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Oktawa dwukreślna (górna)</div>
+                    <div class="grid grid-cols-6 gap-1.5 mb-1.5">
+                        <button onclick="selectSingleNote('Cis2')" data-note="Cis2" class="note-btn py-1.5 px-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow-sm transition active:scale-95">Cis2</button>
+                        <button onclick="selectSingleNote('Dis2')" data-note="Dis2" class="note-btn py-1.5 px-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow-sm transition active:scale-95">Dis2</button>
+                        <div></div>
+                        <button onclick="selectSingleNote('Fis2')" data-note="Fis2" class="note-btn py-1.5 px-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow-sm transition active:scale-95">Fis2</button>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <div class="grid grid-cols-6 gap-1.5">
+                        <button onclick="selectSingleNote('C2')" data-note="C2" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">C2</button>
+                        <button onclick="selectSingleNote('D2')" data-note="D2" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">D2</button>
+                        <button onclick="selectSingleNote('E2')" data-note="E2" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">E2</button>
+                        <button onclick="selectSingleNote('F2')" data-note="F2" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">F2</button>
+                        <button onclick="selectSingleNote('G2')" data-note="G2" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">G2</button>
+                        <button onclick="selectSingleNote('A2')" data-note="A2" class="note-btn py-2.5 px-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 font-display font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95">A2</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Stopka -->
+    <footer class="max-w-6xl w-full mx-auto px-4 py-4 text-center text-xs text-slate-400">
+        FletMistrz • Interaktywna pomoc dydaktyczna do nauki gry na flecie prostym sopranowym • Wskazówka: użyj <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600">Spacji</kbd> lub <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600">→</kbd> aby przełączać nuty utworu.
+    </footer>
+
+    <!-- LOGIKA APLIKACJI -->
+    <script>
+        /**
+         * Baza chwytów fletu prostego sopranowego (notacja polska: H zamiast B).
+         * Tablica `holes` reprezentuje 8 otworów od góry do dołu:
+         * Indeks 0: Kciuk lewej ręki (T - otwór tylny) -> 0: otwarty, 1: zakryty, 0.5: półzakryty
+         * Indeks 1: Palec wskazujący lewej ręki (L1) -> 0 lub 1
+         * Indeks 2: Palec środkowy lewej ręki (L2) -> 0 lub 1
+         * Indeks 3: Palec serdeczny lewej ręki (L3) -> 0 lub 1
+         * Indeks 4: Palec wskazujący prawej ręki (P1) -> 0 lub 1
+         * Indeks 5: Palec środkowy prawej ręki (P2) -> 0 lub 1
+         * Indeks 6: Palec serdeczny prawej ręki (P3 - podwójny) -> 0: otwarte oba, 1: zakryte oba, 0.5: zakryty tylko większy
+         * Indeks 7: Mały palec prawej ręki (P4 - podwójny) -> 0: otwarte oba, 1: zakryte oba, 0.5: zakryty tylko większy
+         */
+        const FINGERINGS = {
+            'C1':   { freq: 523.25, name: 'do razkreślne',  german: [1, 1, 1, 1, 1, 1, 1, 1], baroque: [1, 1, 1, 1, 1, 1, 1, 1] },
+            'Cis1': { freq: 554.37, name: 'cis razkreślne', german: [1, 1, 1, 1, 1, 1, 1, 0.5], baroque: [1, 1, 1, 1, 1, 1, 1, 0.5] },
+            'D1':   { freq: 587.33, name: 're razkreślne',  german: [1, 1, 1, 1, 1, 1, 1, 0], baroque: [1, 1, 1, 1, 1, 1, 1, 0] },
+            'Dis1': { freq: 622.25, name: 'dis razkreślne', german: [1, 1, 1, 1, 1, 1, 0.5, 0], baroque: [1, 1, 1, 1, 1, 1, 0.5, 0] },
+            'E1':   { freq: 659.25, name: 'mi razkreślne',  german: [1, 1, 1, 1, 1, 1, 0, 0], baroque: [1, 1, 1, 1, 1, 1, 0, 0] },
+            'F1':   { freq: 698.46, name: 'fa razkreślne',  german: [1, 1, 1, 1, 1, 0, 0, 0], baroque: [1, 1, 1, 1, 1, 0, 1, 1] },
+            'Fis1': { freq: 739.99, name: 'fis razkreślne', german: [1, 1, 1, 1, 0, 1, 1, 1], baroque: [1, 1, 1, 1, 0, 1, 1, 0] },
+            'G1':   { freq: 783.99, name: 'sol razkreślne', german: [1, 1, 1, 1, 0, 0, 0, 0], baroque: [1, 1, 1, 1, 0, 0, 0, 0] },
+            'Gis1': { freq: 830.61, name: 'gis razkreślne', german: [1, 1, 1, 0, 1, 1, 0.5, 0], baroque: [1, 1, 1, 0, 1, 1, 0.5, 0] },
+            'A1':   { freq: 880.00, name: 'la razkreślne',  german: [1, 1, 1, 0, 0, 0, 0, 0], baroque: [1, 1, 1, 0, 0, 0, 0, 0] },
+            'B1':   { freq: 932.33, name: 'b razkreślne',   german: [1, 1, 0, 1, 1, 0, 0, 0], baroque: [1, 1, 0, 1, 1, 0, 0, 0] },
+            'H1':   { freq: 987.77, name: 'si (h) razkreślne', german: [1, 1, 0, 0, 0, 0, 0, 0], baroque: [1, 1, 0, 0, 0, 0, 0, 0] },
+            'C2':   { freq: 1046.50, name: 'do dwukreślne', german: [1, 0, 1, 0, 0, 0, 0, 0], baroque: [1, 0, 1, 0, 0, 0, 0, 0] },
+            'Cis2': { freq: 1108.73, name: 'cis dwukreślne',german: [0, 1, 1, 0, 0, 0, 0, 0], baroque: [0, 1, 1, 0, 0, 0, 0, 0] },
+            'D2':   { freq: 1174.66, name: 're dwukreślne', german: [0, 0, 1, 0, 0, 0, 0, 0], baroque: [0, 0, 1, 0, 0, 0, 0, 0] },
+            'Dis2': { freq: 1244.51, name: 'dis dwukreślne',german: [0, 0, 1, 1, 1, 1, 1, 0], baroque: [0, 0, 1, 1, 1, 1, 1, 0] },
+            'E2':   { freq: 1318.51, name: 'mi dwukreślne', german: [0.5, 1, 1, 1, 1, 1, 0, 0], baroque: [0.5, 1, 1, 1, 1, 1, 0, 0] },
+            'F2':   { freq: 1396.91, name: 'fa dwukreślne', german: [0.5, 1, 1, 1, 1, 0, 0, 0], baroque: [0.5, 1, 1, 1, 1, 0, 1, 0] },
+            'Fis2': { freq: 1479.98, name: 'fis dwukreślne',german: [0.5, 1, 1, 1, 0, 1, 0, 1], baroque: [0.5, 1, 1, 1, 0, 1, 0, 0] },
+            'G2':   { freq: 1567.98, name: 'sol dwukreślne',german: [0.5, 1, 1, 1, 0, 0, 0, 0], baroque: [0.5, 1, 1, 1, 0, 0, 0, 0] },
+            'Gis2': { freq: 1661.22, name: 'gis dwukreślne', german: [0.5,1,1,1,0,1,1,1], baroque: [0.5,1,1,0,1,0,0,1] },
+            'A2':   { freq: 1760.00, name: 'la dwukreślne', german: [0.5, 1, 1, 0, 0, 0, 0, 0], baroque: [0.5, 1, 1, 0, 0, 0, 0, 0] }
+        };
+
+        // Gotowe przykładowe utwory (w tym Cicha noc i inne szkolne melodie)
+        const PRESET_SONGS = {
+            cicha: `# Cicha noc (wersja ćwiczeniowa)\n@meter 3/4\nG1:1.5 A1:0.5 G1 E1:3 G1:1.5 A1:0.5 G1 E1:3 D2:2 D2 H1:3 C2:2 C2 G1:3 A1:2 A1 C2:1.5 H1:0.5 A1 G1:1.5 A1:0.5 G1 E1:3 A1:2 A1 C2:1.5 H1:0.5 A1 G1:1.5 A1:0.5 G1 E1:3 D2:2 D2 F2:1.5 D2:0.5 H1 C2:3 E2:3 C2 G1 E1 G1:1.5 F1:0.5 D1 C1:3`,
+            kotek: `# Wlazł kotek na płotek (wersja ćwiczeniowa)\n@meter 3/4\nG1 E1 E1 F1 D1 D1 C1 E1 G1:3 G1 E1 E1 F1 D1 D1 C1 E1 C1:3`,
+            oda: `# Oda do radości (Beethoven)\nH1 H1 C2 D2 D2 C2 H1 A1 G1 G1 A1 H1 H1:1.5 A1:0.5 A1:2 H1 H1 C2 D2 D2 C2 H1 A1 G1 G1 A1 H1:1.5 A1:0.5 G1:2`,
+            janie: `# Panie Janie\n@meter 4/4\nC1 D1 E1 C1 C1 D1 E1 C1 E1 F1 G1:2 E1 F1 G1:2 G1:0.5 A1:0.5 G1:0.5 F1:0.5 E1 C1 G1:0.5 A1:0.5 G1:0.5 F1:0.5 E1 C1 C1 G1 C1:2 C1 G1 C1:2`,
+            stolat: `# Sto lat\nG1 E1 G1 E1 G1 A1 G1 F1 E1 F1 - F1 D1 F1 D1 F1 G1 F1 E1 D1 E1 - G1 G1 E1 G1 G1 E1 G1 C2 H1 A1 G1 A1 - H1 H1 H1 C2`,
+            kurki: `# Kurki trzy (wersja ćwiczeniowa)\n@meter 4/4\nC1 C1 G1 G1 A1 A1 G1:2 F1 F1 E1 E1 D1 D1 C1:2 G1 G1 F1 F1 E1 E1 D1:2 G1 G1 F1 F1 E1 E1 D1:2 C1 C1 G1 G1 A1 A1 G1:2 F1 F1 E1 E1 D1 D1 C1:2`,
+            lulajze: `# Lulajże, Jezuniu\nE1 E1 E1 G1 F1 E1 F1 D1 - D1 F1 A1 G1 F1 E1 - E1 E1 E1 G1 F1 E1 F1 D1 - D1 F1 A1 G1 F1 E1 - G1 G1 C2 H1 A1 G1 A1 - F1 F1 A1 G1 F1 E1`
+        };
+
+        const CUSTOM_SONGS_STORAGE_KEY = 'fletmistrz_custom_songs_v1';
+        let customSongs = {};
+
+        // Globalny stan aplikacji
+        let appState = {
+            fluteModel: 'school',
+            system: 'german',          // 'german' | 'baroque'
+            orientation: 'vertical-bottom', // domyślnie: ustnik na dole
+            perspective: 'standard',   // 'standard' | 'mirror'
+            showFingers: true,
+            currentNote: 'G1',
+            isMuted: false,
+            songTitle: 'Cicha noc',
+            songNotes: [],             // Tablica obiektów { raw, noteKey, isPause }
+            songIndex: 0,
+            isPlaying: false,
+            bpm: 75,
+            metronomeOn: false,
+            playTimer: null,
+            blowCounter: 0,
+            repeatStreak: 1
+        };
+
+        // Kontekst Web Audio API do syntezy brzmienia fletu
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        /**
+         * Generuje delikatny, ciepły dźwięk zbliżony do fletu prostego (Web Audio API)
+         */
+        function playFluteTone(freq, duration = 0.55) {
+            if (appState.isMuted || !freq) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                duration=Math.max(.10,duration);
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
+
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(freq, now);
+
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(freq * 2, now);
+
+                const harmonicGain = audioCtx.createGain();
+                harmonicGain.gain.setValueAtTime(0.08, now);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(freq * 3.5, now);
+
+                gainNode.gain.setValueAtTime(0.001, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.28, now + Math.min(0.06,duration*.25));
+                gainNode.gain.setValueAtTime(0.24, now + duration*.72);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc1.connect(filter);
+                osc2.connect(harmonicGain);
+                harmonicGain.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                activeVoices.add(osc1); activeVoices.add(osc2); osc1.onended=()=>activeVoices.delete(osc1); osc2.onended=()=>activeVoices.delete(osc2);
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + duration + 0.02);
+                osc2.stop(now + duration + 0.02);
+            } catch (err) {
+                console.warn('Nie udało się odtworzyć dźwięku:', err);
+            }
+        }
+
+        /**
+         * Krótki klik metronomu
+         */
+        function playMetronomeClick() {
+            if (appState.isMuted || !appState.metronomeOn) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(1100, now);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } catch (e) {}
+        }
+
+        /**
+         * Wyświetla nieinwazyjne powiadomienie w rogu ekranu
+         */
+        let toastTimeout = null;
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-text');
+            text.textContent = message;
+            box.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        /**
+         * Zmiana systemu palcowania (niemiecki / barokowy)
+         */
+        function setSystem(sys) {
+            appState.system = sys; for(const k of ["german","baroque"]) document.getElementById("btn-sys-"+k).setAttribute("aria-pressed",String(k===sys));
+            const btnGerman = document.getElementById('btn-sys-german');
+            const btnBaroque = document.getElementById('btn-sys-baroque');
+
+            if (sys === 'german') {
+                btnGerman.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition bg-amber-500 text-white shadow-sm';
+                btnBaroque.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+            } else {
+                btnBaroque.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition bg-amber-500 text-white shadow-sm';
+                btnGerman.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+            }
+            renderFlute();
+        }
+
+        /**
+         * Wyciszanie / włączanie dźwięku
+         */
+        function toggleMute() {
+            appState.isMuted = !appState.isMuted; if(appState.isMuted) stopVoices(); document.getElementById("btn-mute").setAttribute("aria-pressed",String(appState.isMuted));
+            const label = document.getElementById('mute-label');
+            const icon = document.getElementById('mute-icon');
+
+            if (appState.isMuted) {
+                label.textContent = 'Wyciszony';
+                icon.innerHTML = `<svg class="w-3.5 h-3.5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>`;
+            } else {
+                label.textContent = 'Dźwięk WŁ.';
+                icon.innerHTML = `<svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>`;
+            }
+        }
+
+        /**
+         * Aktualizacja ustawień widoku fletu
+         */
+        function updateViewSettings() {
+            appState.fluteModel = document.getElementById('select-flute-model').value;
+            document.getElementById('school-model-hint').hidden = appState.fluteModel !== 'school';
+            appState.orientation = document.getElementById('select-orientation').value;
+            appState.perspective = document.getElementById('select-perspective').value;
+            appState.showFingers = document.getElementById('toggle-fingers').checked;
+            renderFlute();
+        }
+
+        /**
+         * Wybór pojedynczej nuty z dolnego panelu
+         */
+        function playCurrentNoteSound() {
+            if(micStream){showToast("Wyłącz mikrofon, aby odsłuchać wzorzec.");return;}
+            const noteInfo = FINGERINGS[appState.currentNote];
+            if (noteInfo) {
+                appState.blowCounter += 1;
+                renderFlute(true);
+                playFluteTone(noteInfo.freq, 0.65);
+            }
+        }
+
+        /**
+         * Renderowanie wektorowego diagramu fletu (SVG)
+         * Wspiera orientację pionową, poziomą (ustnik z lewej lub prawej) oraz odbicie lustrzane.
+         */
+        function renderFlute(triggerBlow = false) {
+            const svg = document.getElementById('flute-svg');
+            const noteData = FINGERINGS[appState.currentNote];
+            const holes = noteData ? noteData[appState.system] : [0, 0, 0, 0, 0, 0, 0, 0];
+
+            if (triggerBlow) {
+                svg.classList.remove('flute-blow-pulse');
+                void svg.offsetWidth;
+                svg.classList.add('flute-blow-pulse');
+            }
+
+            const isHorizontal = appState.orientation.startsWith('horizontal');
+            document.getElementById('flute-note-layout').dataset.horizontal = String(isHorizontal);
+            const isMirror = appState.perspective === 'mirror';
+
+            if (isHorizontal) {
+                svg.setAttribute('viewBox', '0 0 620 260');
+                svg.classList.remove('max-h-[420px]');
+                svg.classList.add('max-h-[250px]', 'w-full');
+            } else {
+                svg.setAttribute('viewBox', '10 -12 240 584');
+                svg.classList.remove('max-h-[250px]', 'w-full');
+                svg.classList.add('max-h-[420px]');
+            }
+
+            let transformAttrs = '';
+            if (appState.orientation === 'horizontal-left') {
+                transformAttrs = isMirror
+                    ? 'translate(20, 260) rotate(-90) scale(-1, 1) translate(-260, 0)'
+                    : 'translate(20, 260) rotate(-90)';
+            } else if (appState.orientation === 'horizontal-right') {
+                transformAttrs = isMirror
+                    ? 'translate(580, 0) rotate(90) scale(-1, 1) translate(-260, 0)'
+                    : 'translate(580, 0) rotate(90)';
+            } else if (appState.orientation === 'vertical-bottom') {
+                transformAttrs = isMirror
+                    ? 'translate(0, 560) scale(1, -1)'
+                    : 'translate(260, 560) rotate(180)';
+            } else {
+                transformAttrs = isMirror
+                    ? 'translate(260, 0) scale(-1, 1)'
+                    : '';
+            }
+
+            const school = appState.fluteModel === 'school';
+            const fingerLabels = ['Kciuk', 'L1', 'L2', 'L3', 'P1', 'P2', 'P3', 'P4'];
+            const holePositions = [
+                { y: 185, x: 64,  r: 13, isThumb: true,  isDouble: false },
+                { y: 205, x: 130, r: 12, isThumb: false, isDouble: false },
+                { y: 245, x: 130, r: 12, isThumb: false, isDouble: false },
+                { y: 285, x: 130, r: 12, isThumb: false, isDouble: false },
+                { y: 340, x: 130, r: 12, isThumb: false, isDouble: false },
+                { y: 380, x: 130, r: 12, isThumb: false, isDouble: false },
+                { y: 422, x: 130, r: 11, isThumb: false, isDouble: true  },
+                { y: 468, x: 130, r: 11, isThumb: false, isDouble: true  }
+            ];
+
+            if (school) {
+                [205,239,274,315,354,392,425].forEach((y,i)=>Object.assign(holePositions[i+1],{y,r:[8,9,9,10,7,10,8][i],isDouble:false}));
+                holePositions[0].y=185;
+            }
+            let repeatBadgeTransform = '';
+            if (appState.orientation === 'vertical-bottom') {
+                repeatBadgeTransform = isMirror
+                    ? 'translate(192, 520) scale(1, -1) translate(-192, -520)'
+                    : 'translate(192, 520) rotate(180) translate(-192, -520)';
+            } else if (isMirror) {
+                repeatBadgeTransform = 'translate(192, 520) scale(-1, 1) translate(-192, -520)';
+            }
+
+            // Wyznaczamy konkretną dziurkę, przy której pojawi się niebieski znacznik powtórzenia (×2, ×3...)
+            let repeatHoleIdx = -1;
+            if (appState.repeatStreak > 1) {
+                for (let i = holes.length - 1; i >= 0; i--) {
+                    if (holes[i] > 0) {
+                        repeatHoleIdx = i;
+                        break;
+                    }
+                }
+                if (repeatHoleIdx === -1) repeatHoleIdx = 1; // fallback gdyby wszystkie były otwarte
+            }
+
+            let svgContent = `
+                <defs>
+                    <linearGradient id="schoolRed" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0%" stop-color="#78232d"/><stop offset="28%" stop-color="#c44c52"/><stop offset="43%" stop-color="#e18082"/><stop offset="57%" stop-color="#b83843"/><stop offset="100%" stop-color="#75212b"/></linearGradient>
+                    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#eab308" />
+                        <stop offset="30%" stop-color="#fde047" />
+                        <stop offset="70%" stop-color="#f59e0b" />
+                        <stop offset="100%" stop-color="#b45309" />
+                    </linearGradient>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#fef3c7" />
+                        <stop offset="50%" stop-color="#ffffff" />
+                        <stop offset="100%" stop-color="#d97706" />
+                    </linearGradient>
+                    <clipPath id="halfThumbClip">
+                        <rect x="48" y="170" width="16" height="30" />
+                    </clipPath>
+                </defs>
+
+                <g transform="${transformAttrs}">
+                    ${school ? `
+                    <path d="M116 24 Q130 17 144 24 Q151 29 150 45 L147 85 Q145 109 155 127 Q162 142 154 162 L149 180 L147 485 Q148 502 151 515 Q153 533 130 537 Q107 533 109 515 Q112 502 113 485 L111 180 L106 162 Q98 142 105 127 Q115 109 113 85 L110 45 Q109 29 116 24Z" fill="url(#schoolRed)" stroke="#87333b" stroke-width="2"/>
+                    <path d="M118 70 Q130 63 142 70 L140 100 L120 100Z" fill="#d9b786" stroke="#713b26" stroke-width="1.5"/>
+                    <path d="M120 91 H140 L139 100 H121Z" fill="${triggerBlow?'#0284c7':'#361b13'}"/>
+                    <path d="M110 112 Q130 117 150 112 M108 119 Q130 124 152 119 M111 180 Q130 183 149 180" stroke="#993e43" stroke-width="2" fill="none"/>
+                    <path d="M116 192 L118 480" stroke="#f9b5b1" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+                    ` : `
+                    <!-- Ustnik (główka fletu) -->
+                    <path d="M 114 22 L 146 22 L 152 60 L 152 135 L 108 135 L 108 60 Z" fill="url(#woodGrad)" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Okienko gwizdka (labium) -->
+                    <rect x="121" y="75" width="18" height="22" rx="3" fill="${triggerBlow ? '#0284c7' : '#451a03'}" stroke="#78350f" stroke-width="1.5"/>
+                    <path d="M 121 97 L 139 97 L 136 105 L 124 105 Z" fill="#92400e"/>
+
+                    <!-- Pierścień łączący główkę z korpusem -->
+                    <rect x="104" y="135" width="52" height="14" rx="4" fill="url(#ringGrad)" stroke="#78350f" stroke-width="2"/>
+
+                    <!-- Korpus główny fletu -->
+                    <rect x="109" y="149" width="42" height="345" fill="url(#woodGrad)" stroke="#78350f" stroke-width="2.5"/>
+
+                    <!-- Pierścień dolny i stopka (czara głosowa / wylot powietrza) -->
+                    <rect x="104" y="492" width="52" height="12" rx="4" fill="url(#ringGrad)" stroke="#78350f" stroke-width="2"/>
+                    <path d="M 108 504 L 152 504 L 160 538 L 100 538 Z" fill="url(#woodGrad)" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/>
+
+                    `}
+                    ${triggerBlow ? `
+                    <!-- Wizualizacja wylotu powietrza na końcu fletu (czarze głosowej) -->
+                    <g data-blow="${appState.blowCounter}">
+                        <g class="animate-blow-stream">
+                            <path d="M 112 542 Q 105 552 100 562" fill="none" stroke="#0ea5e9" stroke-width="2.8" stroke-linecap="round"/>
+                            <path d="M 124 542 Q 122 554 121 566" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M 136 542 Q 138 554 139 566" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M 148 542 Q 155 552 160 562" fill="none" stroke="#0ea5e9" stroke-width="2.8" stroke-linecap="round"/>
+                        </g>
+                    </g>
+                    ` : ''}
+
+                    <!-- Linia łącząca boczny otwór kciuka z korpusem -->
+                    <line x1="77" y1="185" x2="109" y2="185" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,3"/>
+            `;
+
+            holePositions.forEach((pos, idx) => {
+                const state = holes[idx];
+
+                if (pos.isDouble) {
+                    const leftClosed = state >= 0.5;
+                    const rightClosed = state === 1;
+                    svgContent += `
+                        <circle cx="${pos.x - 6.5}" cy="${pos.y}" r="6.2" class="flute-hole"
+                            fill="${leftClosed ? '#1e293b' : '#ffffff'}" stroke="#1e293b" stroke-width="2"/>
+                        <circle cx="${pos.x + 6.5}" cy="${pos.y}" r="4.8" class="flute-hole"
+                            fill="${rightClosed ? '#1e293b' : '#ffffff'}" stroke="#1e293b" stroke-width="2"/>
+                    `;
+                } else if (state === 0.5) {
+                    svgContent += `
+                        <defs><clipPath id="halfHole${idx}"><rect x="${pos.x-pos.r}" y="${pos.y-pos.r}" width="${pos.r}" height="${pos.r*2}"/></clipPath></defs>
+                        <circle cx="${pos.x}" cy="${pos.y}" r="${pos.r}" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                        <circle cx="${pos.x}" cy="${pos.y}" r="${pos.r}" fill="#1e293b" clip-path="url(#halfHole${idx})"/>
+                    `;
+                } else {
+                    const isClosed = state === 1;
+                    svgContent += `
+                        <circle cx="${pos.x}" cy="${pos.y}" r="${pos.r}" class="flute-hole"
+                            fill="${isClosed ? '#1e293b' : '#ffffff'}" stroke="#1e293b" stroke-width="2.5"/>
+                    `;
+                }
+
+                // Niebieski znacznik powtórzenia (×2, ×3...) bezpośrednio przy aktywnej dziurce
+                if (idx === repeatHoleIdx && appState.repeatStreak > 1) {
+                    const badgeX = pos.isThumb ? pos.x + 34 : pos.x - 36;
+                    const badgeY = pos.y;
+                    let badgeTransform = '';
+                    if (appState.orientation === 'vertical-bottom') {
+                        badgeTransform = isMirror
+                            ? `translate(${badgeX}, ${badgeY}) scale(1, -1) translate(${-badgeX}, ${-badgeY})`
+                            : `translate(${badgeX}, ${badgeY}) rotate(180) translate(${-badgeX}, ${-badgeY})`;
+                    } else if (isMirror) {
+                        badgeTransform = `translate(${badgeX}, ${badgeY}) scale(-1, 1) translate(${-badgeX}, ${-badgeY})`;
+                    }
+                    svgContent += `
+                        <g transform="${badgeTransform}">
+                            <rect x="${badgeX - 18}" y="${badgeY - 12}" width="36" height="24" rx="12" fill="#0ea5e9" stroke="#ffffff" stroke-width="2"/>
+                            <text x="${badgeX}" y="${badgeY + 4.5}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">
+                                ×${appState.repeatStreak}
+                            </text>
+                        </g>
+                    `;
+                }
+
+                if (appState.showFingers) {
+                    const labelX = pos.isThumb ? pos.x - 32 : pos.x + 36;
+                    let textTransform = '';
+                    if (appState.orientation === 'vertical-bottom') {
+                        textTransform = isMirror
+                            ? `translate(0, ${pos.y * 2}) scale(1, -1)`
+                            : `translate(${labelX * 2}, ${pos.y * 2}) rotate(180)`;
+                    } else if (isMirror) {
+                        textTransform = `translate(${labelX * 2}, 0) scale(-1, 1)`;
+                    }
+                    const isClosedAny = state > 0;
+                    svgContent += `
+                        <g transform="${textTransform}">
+                            <text x="${labelX}" y="${pos.y + 4}" text-anchor="middle"
+                                font-family="Inter, sans-serif" font-size="11" font-weight="700"
+                                fill="${isClosedAny ? '#0f172a' : '#94a3b8'}">
+                                ${fingerLabels[idx]}
+                            </text>
+                        </g>
+                    `;
+                }
+            });
+
+            svgContent += `</g>`;
+            svg.innerHTML = svgContent; svg.setAttribute('aria-label', noteData ? appState.currentNote + ': ' + fingerLabels.map((n,i)=>n+' '+(holes[i]===1?'zakryty':holes[i]===0?'otwarty':'częściowo zakryty')).join(', ') : 'Pauza – nie dmuchaj'); document.getElementById('finger-description').textContent=svg.getAttribute('aria-label');
+        }
+
+        /**
+         * Parsowanie tekstu utworu (obsługuje polskie nazwy nut oraz angielskie H/B).
+         */
+        function parseSongText(rawText) {
+            let title='Własny utwór', foundTitle=false, notes=[], errors=[], meter='4/4';
+            for(const line of rawText.split(/\r?\n/)) {
+                const t=line.trim(); if(!t)continue;
+                if(t.startsWith('#')) {if(!foundTitle){title=t.replace(/^#+\s*/, '')||title;foundTitle=true;}continue;}
+                if(/^@meter\s+[2346]\/[48]$/.test(t)){meter=t.split(/\s+/)[1];continue;}
+                for(const token of t.split(/[\s,;|]+/).filter(Boolean)) {
+                    const [raw,d,...extra]=token.split(':'); const beats=d===undefined?1:Number(d);
+                    if(extra.length||![.25,.5,.75,1,1.5,2,3,4].includes(beats)){errors.push(token);continue;}
+                    if(/^(-|_|pauza)$/i.test(raw)){notes.push({raw:token,noteKey:null,isPause:true,beats});continue;}
+                    if(!raw){errors.push(token);continue;}let n=raw[0].toUpperCase()+raw.slice(1).toLowerCase(); if(!/\d$/.test(n))n+='1';
+                    const aliases={'C#':'Cis','Db':'Cis','D#':'Dis','Eb':'Dis','F#':'Fis','Gb':'Fis','G#':'Gis','Ab':'Gis','A#':'B','Bb':'B'};
+                    n=(aliases[n.slice(0,-1)]||n.slice(0,-1))+n.slice(-1);
+                    if(FINGERINGS[n])notes.push({raw:token,noteKey:n,isPause:false,beats});else errors.push(token);
+                }
+            }
+            return {title,notes,errors,meter};
+        }
+        function validateSong(parsed){if(parsed.errors.length){showToast('Nieznane nuty lub długości: '+parsed.errors.slice(0,8).join(', '));return false;}if(!parsed.notes.some(n=>!n.isPause)){showToast('Dodaj przynajmniej jedną poprawną nutę.');return false;}return true;}
+        function loadPresetSong(key) {
+            stopAutoPlay();
+            const text = PRESET_SONGS[key] || customSongs[key]; document.getElementById('preset-songs').value=key;
+            if (!text) return;
+            syncEditorWithSongText(text);
+            loadSongFromText(text);
+        }
+
+        function syncEditorWithSongText(rawText) {
+            const lines = rawText.split(/\r?\n/);
+            let title = '';
+            const bodyLines = [];
+            lines.forEach(line => {
+                const trimmed = line.trim();
+                if (!trimmed) return;
+                if (trimmed.startsWith('#') && !title) {
+                    title = trimmed.replace(/^#+\s*/, '').trim();
+                } else if (!trimmed.startsWith('#')) {
+                    bodyLines.push(trimmed);
+                }
+            });
+            const titleInput = document.getElementById('custom-song-title');
+            const textarea = document.getElementById('song-textarea');
+            if (titleInput) titleInput.value = title;
+            if (textarea) textarea.value = bodyLines.join('\n');
+        }
+
+        function buildFormattedSongText() {
+            const rawTitle = (document.getElementById('custom-song-title').value || '').trim();
+            const title = rawTitle || 'Własny utwór';
+            const notesBody = (document.getElementById('song-textarea').value || '').trim();
+            return `# ${title}\n${notesBody}`;
+        }
+
+        function initEditorKeyboard() {
+            const container = document.getElementById('editor-onscreen-keys');
+            if (!container) return;
+            const orderedNotes = [
+                'C1', 'Cis1', 'D1', 'Dis1', 'E1', 'F1', 'Fis1', 'G1', 'Gis1', 'A1', 'B1', 'H1',
+                'C2', 'Cis2', 'D2', 'Dis2', 'E2', 'F2', 'Fis2', 'G2', 'Gis2', 'A2'
+            ];
+            container.innerHTML = '';
+            orderedNotes.forEach(noteKey => {
+                const isSharp = noteKey.length > 2;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = noteKey;
+                btn.className = isSharp
+                    ? 'px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition active:scale-95'
+                    : 'px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-slate-800 border border-amber-200 font-display font-bold text-xs transition active:scale-95';
+                btn.onclick = () => appendNoteToEditor(noteKey);
+                container.appendChild(btn);
+            });
+        }
+
+        function appendNoteToEditor(token) {
+            const textarea = document.getElementById('song-textarea');
+            const current = textarea.value.trim();
+            const beats=document.getElementById("editor-beats").value; const rawToken=token; if(beats!=="1")token+=":"+beats;
+            textarea.value = current ? `${current} ${token}` : token;
+            textarea.scrollTop = textarea.scrollHeight;
+            if (rawToken !== '-' && FINGERINGS[rawToken]) {
+                selectSingleNote(rawToken, true, 1);
+            }
+        }
+
+        function removeLastNoteFromEditor() {
+            const textarea = document.getElementById('song-textarea');
+            const parts = textarea.value.trim().split(/\s+/).filter(Boolean);
+            parts.pop();
+            textarea.value = parts.join(' ');
+            textarea.scrollTop = textarea.scrollHeight;
+        }
+
+        function clearCustomEditor() {
+            document.getElementById('custom-song-title').value = '';
+            document.getElementById('song-textarea').value = '';
+        }
+
+        function loadCustomSongsFromStorage() {
+            try {
+                const saved = localStorage.getItem(CUSTOM_SONGS_STORAGE_KEY);
+                customSongs = saved ? JSON.parse(saved) : {};
+            } catch (e) {
+                customSongs = {};
+            }
+            refreshCustomSongsDropdown();
+        }
+
+        function refreshCustomSongsDropdown() {
+            const select = document.getElementById('preset-songs');
+            if (!select) return;
+            const existingGroup = document.getElementById('custom-songs-optgroup');
+            if (existingGroup) existingGroup.remove();
+
+            const keys = Object.keys(customSongs);
+            if (keys.length === 0) return;
+
+            const group = document.createElement('optgroup');
+            group.id = 'custom-songs-optgroup';
+            group.label = 'Moje zapisane utwory';
+
+            keys.forEach(key => {
+                const parsed = parseSongText(customSongs[key]);
+                const opt = document.createElement('option');
+                opt.value = key;
+                opt.textContent = `⭐ ${parsed.title}`;
+                group.appendChild(opt);
+            });
+            select.appendChild(group);
+        }
+
+        function saveSongToBrowserList() {
+            const formatted = buildFormattedSongText();
+            const parsed = parseSongText(formatted);
+            if (!validateSong(parsed)) {
+                
+                return;
+            }
+            const id = 'custom_' + parsed.title.toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/gi, '_');
+            if(customSongs[id] && !confirm("Nadpisać zapisany utwór?"))return;
+            const next={...customSongs,[id]:formatted};
+            try {localStorage.setItem(CUSTOM_SONGS_STORAGE_KEY,JSON.stringify(next));}catch(e){showToast("Nie udało się zapisać. Pobierz TXT.");return;} customSongs=next;
+            refreshCustomSongsDropdown();
+            document.getElementById('preset-songs').value = id;
+            loadSongFromText(formatted);
+            showToast(`Zapisano utwór „${parsed.title}” na liście!`);
+        }
+
+        function downloadCustomSongTxt() {
+            const formatted = buildFormattedSongText();
+            const parsed = parseSongText(formatted);
+            if (!validateSong(parsed)) {
+                
+                return;
+            }
+            const safeFileName = parsed.title
+                .toLowerCase()
+                .replace(/[^a-z0-9ąćęłńóśźż_-]+/gi, '_')
+                .replace(/^_+|_+$/g, '') || 'moj_utwor';
+
+            const blob = new Blob([formatted], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${safeFileName}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`Pobrano plik ${safeFileName}.txt`);
+        }
+
+        function loadSongFromText(text) {
+            const parsed = parseSongText(text);
+            if (!validateSong(parsed)) {
+                
+                return;
+            }
+            pauseAutoPlay(); stopMic(); appState.meter=parsed.meter;
+            appState.songTitle = parsed.title; document.getElementById('loop-end').value=parsed.notes.length; document.getElementById('loop-start').value=1;
+            appState.songNotes = parsed.notes;
+            appState.songIndex = 0;
+
+            document.getElementById('song-title-display').textContent = `Utwór: ${appState.songTitle}`;
+            renderSongTrack();
+            goToSongIndex(0, false); return true;
+        }
+
+        /**
+         * Wczytanie pliku .txt z dysku użytkownika
+         */
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if(file.size>200000){showToast("Plik TXT jest za duży.");return;}
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const content = e.target.result; if(!validateSong(parseSongText(content)))return;
+                stopAutoPlay();
+                syncEditorWithSongText(content);
+                if(!loadSongFromText(content))return;
+                showToast(`Wczytano plik: ${file.name}`);
+            };
+            reader.onerror = function() {
+                showToast('Błąd podczas odczytu pliku .txt.');
+            };
+            reader.readAsText(file, 'UTF-8');
+            event.target.value = '';
+        }
+
+        function toggleEditor() {
+            const box = document.getElementById('song-editor-box');
+            box.classList.toggle('hidden');
+        }
+
+        function applyCustomSong() {
+            stopAutoPlay();
+            const text = buildFormattedSongText();
+            if(!loadSongFromText(text))return;
+            document.getElementById('song-editor-box').classList.add('hidden');
+            showToast(`Załadowano utwór: ${appState.songTitle}`);
+        }
+
+        function downloadSampleTxt() {
+            const sample = `# Wlazł kotek na płotek\n# Możesz używać nut: C1 D1 E1 F1 G1 A1 B1 H1 C2 D2 E2 F2 G2 A2\n# Oraz półtonów: Cis1 Dis1 Fis1 Gis1 Cis2 Dis2 Fis2\n# Znak "-" oznacza pauzę\n\nG1 E1 E1 F1 D1 D1 C1 E1 G1 -\nG1 E1 E1 F1 D1 D1 C1 E1 C1`;
+            const blob = new Blob([sample], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'utwor_na_flet.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        /**
+         * Renderuje kafelki nut w pasku utworu
+         */
+        function letterLabel(item) {
+            const full = document.getElementById('letter-detail').value === 'full';
+            if (item.isPause) return full ? 'Pauza · '+item.beats : 'Pauza';
+            if (full) return item.noteKey + (item.beats!==1?' · '+item.beats:'');
+            const name = item.noteKey.replace(/[12]$/, '');
+            return item.noteKey.endsWith('2') ? name.toLowerCase() : name;
+        }
+        function refreshLetterLabels() {
+            const full = document.getElementById('letter-detail').value === 'full';
+            document.getElementById('letter-notation-hint').textContent = full ? 'Cyfra przy literze oznacza oktawę; liczba po kropce – długość w ćwierćnutach (brak liczby = 1).' : 'Wielkie litery – niższe dźwięki, małe litery – wyższe dźwięki.';
+            appState.songNotes.forEach((item,index)=>{
+                const btn=document.getElementById('track-note-'+index);
+                if(btn) btn.textContent=letterLabel(item);
+            });
+            renderStaff();
+        }
+        function renderSongTrack() {
+            const track = document.getElementById('note-track');
+            track.innerHTML = '';
+
+            appState.songNotes.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.id = `track-note-${index}`;
+                btn.onclick = () => {
+                    pauseAutoPlay();
+                    goToSongIndex(index, true);
+                };
+
+                if (item.isPause) {
+                    btn.className = 'shrink-0 px-3 py-2 rounded-xl border border-slate-300 bg-slate-200/70 text-slate-500 font-semibold text-xs transition';
+                    btn.textContent = letterLabel(item);
+                } else {
+                    btn.className = 'shrink-0 min-w-[46px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-800 font-display font-bold text-base shadow-sm transition';
+                    btn.textContent = letterLabel(item);
+                }
+                btn.setAttribute('aria-label', (item.noteKey || 'Pauza') + ', długość: ' + item.beats + ' ćwierćnuty');
+                track.appendChild(btn);
+            });
+        }
+
+        /**
+         * Wybór pojedynczej nuty z dolnego panelu
+         */
+        function selectSingleNote(noteKey, shouldPlay = true, repeatCount = 1, customDuration = 0.5) {
+            if (!FINGERINGS[noteKey]) return;
+            appState.currentNote = noteKey;
+            appState.repeatStreak = repeatCount;
+            if (shouldPlay) {
+                appState.blowCounter += 1;
+            }
+
+            const noteInfo = FINGERINGS[noteKey];
+            document.getElementById('current-note-display').textContent = noteKey;
+            document.getElementById('current-note-desc').textContent =
+                repeatCount > 1 ? `${noteInfo.name} (${repeatCount}. dmuchnięcie)` : noteInfo.name;
+
+            // Podświetlenie przycisku wybranej nuty w dolnej tabeli
+            document.querySelectorAll('.note-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-amber-500', 'bg-amber-200', 'text-amber-950');
+                if (btn.dataset.note === noteKey) {
+                    btn.classList.add('ring-2', 'ring-amber-500');
+                    if (!btn.classList.contains('bg-slate-800')) {
+                        btn.classList.add('bg-amber-200', 'text-amber-950');
+                    }
+                }
+            });
+
+            renderFlute(shouldPlay);
+            if (shouldPlay) {
+                playFluteTone(noteInfo.freq, customDuration);
+            }
+        }
+
+        function nextSongNote() {
+            pauseAutoPlay();
+            goToSongIndex(appState.songIndex + 1, true);
+        }
+
+        function prevSongNote() {
+            pauseAutoPlay();
+            goToSongIndex(appState.songIndex - 1, true);
+        }
+
+        /**
+         * Przechodzi do wybranego indeksu nuty w utworze, aktualizuje podświetlenie,
+         * oblicza liczbę powtórzeń z rzędu i wyzwala pojedynczy dźwięk oraz animację dmuchnięcia.
+         */
+        function goToSongIndex(index, playSound = true) {
+            if (appState.songNotes.length === 0) return;
+
+            if (index < 0) index = 0;
+            if (index >= appState.songNotes.length) index = appState.songNotes.length - 1;
+
+            appState.songIndex = index;
+            const currentItem = appState.songNotes[index];
+
+            // Aktualizacja licznika postępu
+            document.getElementById('song-progress-text').textContent = `Nuta ${index + 1} / ${appState.songNotes.length}`;
+
+            // Podświetlenie aktywnego kafelka na ścieżce nutowej
+            appState.songNotes.forEach((_, idx) => {
+                const el = document.getElementById(`track-note-${idx}`);
+                if (!el) return;
+                if (idx === index) {
+                    el.classList.add('ring-2', 'ring-amber-500', 'bg-amber-400', 'text-white', 'border-amber-500', 'scale-105');
+                    el.classList.remove('bg-white', 'text-slate-800', 'bg-slate-200/70', 'text-slate-500');
+                    el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                } else {
+                    el.classList.remove('ring-2', 'ring-amber-500', 'bg-amber-400', 'text-white', 'border-amber-500', 'scale-105');
+                    if (appState.songNotes[idx].isPause) {
+                        el.classList.add('bg-slate-200/70', 'text-slate-500');
+                    } else {
+                        el.classList.add('bg-white', 'text-slate-800');
+                    }
+                }
+            });
+
+            renderStaff();
+            if (currentItem.isPause) {
+                appState.currentNote = null;
+                document.querySelectorAll('.note-btn').forEach(b=>b.classList.remove('ring-2','ring-amber-500','bg-amber-200','text-amber-950'));
+                appState.repeatStreak = 1;
+                document.getElementById('current-note-display').textContent = 'Pauza';
+                document.getElementById('current-note-desc').textContent = 'Chwila ciszy (bez dmuchania)';
+                renderFlute(false);
+                
+            } else {
+                // Obliczanie, które to powtórzenie tego samego dźwięku z rzędu (np. ×2, ×3)
+                let streak = 1;
+                for (let i = index - 1; i >= 0; i--) {
+                    const prev = appState.songNotes[i];
+                    if (!prev.isPause && prev.noteKey === currentItem.noteKey) {
+                        streak++;
+                    } else {
+                        break;
+                    }
+                }
+
+                const beatDuration = (60 / appState.bpm) * (currentItem.beats || 1) * 0.88;
+                selectSingleNote(currentItem.noteKey, playSound, streak, beatDuration);
+                
+            }
+        }
+
+        function toggleAutoPlay() {
+            if (appState.isPlaying) {
+                pauseAutoPlay();
+            } else {
+                startAutoPlay();
+            }
+        }
+
+        /**
+         * Automatyczne odtwarzanie w zadanym tempie (BPM)
+         */
+        function startAutoPlay() {
+            if (appState.songNotes.length === 0) return;
+            appState.isPlaying = true;
+            updatePlayButtonUI();
+
+            goToSongIndex(appState.songIndex, true);
+
+            scheduleNext();
+
+        }
+
+        function pauseAutoPlay() {
+            appState.isPlaying = false;
+            clearTimeout(appState.playTimer);
+            stopVoices();
+            updatePlayButtonUI();
+        }
+
+        function stopAutoPlay() {
+            pauseAutoPlay();
+            if (appState.songNotes.length > 0) {
+                goToSongIndex(0, false);
+            }
+        }
+
+        function updatePlayButtonUI() {
+            const btn = document.getElementById('btn-auto-play');
+            const iconPlay = document.getElementById('icon-play');
+            const iconPause = document.getElementById('icon-pause');
+            const text = document.getElementById('text-auto-play');
+
+            if (appState.isPlaying) {
+                btn.classList.replace('bg-emerald-600', 'bg-amber-600');
+                btn.classList.replace('hover:bg-emerald-700', 'hover:bg-amber-700');
+                iconPlay.classList.add('hidden');
+                iconPause.classList.remove('hidden');
+                text.textContent = 'Pauza';
+            } else {
+                btn.classList.replace('bg-amber-600', 'bg-emerald-600');
+                btn.classList.replace('hover:bg-amber-700', 'hover:bg-emerald-700');
+                iconPlay.classList.remove('hidden');
+                iconPause.classList.add('hidden');
+                text.textContent = 'Odtwarzaj';
+            }
+        }
+
+        function updateBpm(val) {
+            appState.bpm = Math.max(40,Math.min(160,parseInt(val,10)||75)); document.getElementById('bpm-slider').value=appState.bpm;
+            document.getElementById('bpm-value').textContent = appState.bpm;
+            // Nowe tempo obowiązuje od następnej nuty.
+        }
+
+        function toggleMetronome() {
+            appState.metronomeOn = !appState.metronomeOn; document.getElementById("btn-metronome").setAttribute("aria-pressed",String(appState.metronomeOn)); restartMetro();
+            const btn = document.getElementById('btn-metronome');
+            if (appState.metronomeOn) {
+                btn.classList.remove('text-slate-400', 'bg-white');
+                btn.classList.add('text-amber-600', 'bg-amber-50', 'border-amber-300');
+                showToast('Metronom włączony');
+            } else {
+                btn.classList.add('text-slate-400', 'bg-white');
+                btn.classList.remove('text-amber-600', 'bg-amber-50', 'border-amber-300');
+                showToast('Metronom wyłączony');
+            }
+        }
+
+        // Obsługa klawiatury (Spacja / Strzałki do przełączania nut w trybie ręcznym)
+        document.addEventListener('keydown', (e) => {
+            if (['TEXTAREA', 'INPUT', 'SELECT'].includes(document.activeElement.tagName) || (e.code==='Space' && ['BUTTON','A'].includes(document.activeElement.tagName)) || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+
+            if (e.code === 'Space' || e.code === 'ArrowRight') {
+                e.preventDefault();
+                pauseAutoPlay();
+                nextSongNote();
+            } else if (e.code === 'ArrowLeft') {
+                e.preventDefault();
+                pauseAutoPlay();
+                prevSongNote();
+            }
+        });
+
+        // Przerysowanie fletu przy zmianie rozmiaru / obrotu ekranu bez resetowania wybranej orientacji fletu
+        window.addEventListener('resize', () => {
+            renderFlute();
+        });
+
+        const activeVoices=new Set();
+        function stopVoices(){for(const v of activeVoices){try{v.stop();}catch(e){}}activeVoices.clear();}
+        let metroTimer=null;
+        function restartMetro(){clearTimeout(metroTimer);if(!appState.metronomeOn)return;function tick(){if(!appState.metronomeOn)return;playMetronomeClick();metroTimer=setTimeout(tick,60000/appState.bpm);}tick();}
+        function scheduleNext(){clearTimeout(appState.playTimer);if(!appState.isPlaying)return;const n=appState.songNotes[appState.songIndex];appState.playTimer=setTimeout(()=>{if(!appState.isPlaying)return;const a=Math.max(0,Number(document.getElementById('loop-start').value)-1),b=Math.min(appState.songNotes.length-1,Number(document.getElementById('loop-end').value)-1);if(document.getElementById('loop-on').checked&&a<=b&&appState.songIndex>=b){goToSongIndex(a,true);}else if(appState.songIndex>=appState.songNotes.length-1){pauseAutoPlay();showToast('Koniec utworu!');return;}else goToSongIndex(appState.songIndex+1,true);scheduleNext();},60000/appState.bpm*(n.beats||1));}
+        const oldStart=startAutoPlay;
+        startAutoPlay=function(){stopMic();if(!appState.songNotes.length)return; if(document.getElementById('loop-on').checked){const a=Math.max(0,Math.min(appState.songNotes.length-1,Number(document.getElementById('loop-start').value)-1));const b=Math.min(appState.songNotes.length-1,Number(document.getElementById('loop-end').value)-1);if(a>b){showToast('Niepoprawny zakres fragmentu.');return;}goToSongIndex(a,false);}if(document.getElementById('count-in').checked){appState.isPlaying=true;updatePlayButtonUI();let n=Number((appState.meter||'4/4').split('/')[0]);function count(){if(!appState.isPlaying)return;if(!n){oldStart();return;}showToast('Start za '+n--);appState.playTimer=setTimeout(count,60000/appState.bpm);}count();}else oldStart();};
+        function renderStaff(){const svg=document.getElementById('staff');if(!svg)return;const mode=document.getElementById('notation-mode').value;document.getElementById('staff-wrap').hidden=mode==='letters';document.getElementById('note-track').style.display=mode==='staff'?'none':'';document.getElementById('meter-info').textContent='Metrum '+(appState.meter||'4/4');const notes=appState.songNotes||[];const width=Math.max(300,85+notes.length*42);svg.setAttribute('width',width);svg.setAttribute('viewBox',`0 0 ${width} 155`);let out='<g stroke="#334155" stroke-width="1">';for(let j=0;j<5;j++)out+=`<line x1="10" y1="${42+j*12}" x2="${width-10}" y2="${42+j*12}"/>`;out+='</g><text x="12" y="91" font-size="55" fill="#172033">𝄞</text><text x="27" y="30" font-size="13">8</text>';const [num,den]=(appState.meter||'4/4').split('/').map(Number);out+=`<text x="52" y="63" font-size="18">${num}</text><text x="52" y="87" font-size="18">${den}</text>`;let sum=0,accidentals={};notes.forEach((n,i)=>{const x=85+i*42,b=n.beats||1;if(i===appState.songIndex)out+=`<rect x="${x-18}" y="8" width="40" height="137" rx="6" fill="#fde68a" fill-opacity=".6"/>`;if(n.isPause){const rest=b>=4?'𝄻':b>=2?'𝄼':b>=1?'𝄽':b>=.5?'𝄾':'𝄿';out+=`<text x="${x-8}" y="80" font-size="29">${rest}</text>`;}else{const k=n.noteKey,steps='CDEFGAH',letter=k[0]==='B'?'H':k[0],step=steps.indexOf(letter)+(k.endsWith('2')?7:0),y=102-step*6;for(let ly=102;ly<=y;ly+=12)out+=`<path d="M${x-10} ${ly}h20" stroke="#334155"/>`;for(let ly=30;ly>=y;ly-=12)out+=`<path d="M${x-10} ${ly}h20" stroke="#334155"/>`;const acc=k.includes('is')?'♯':k[0]==='B'?'♭':'';if(acc||accidentals[step])out+=`<text x="${x-19}" y="${y+5}" font-size="17">${acc||'♮'}</text>`;accidentals[step]=acc;out+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="4.7" transform="rotate(-15 ${x} ${y})" stroke="#172033" stroke-width="1.5" fill="${b>=2?'white':'#172033'}"/>`;if(b<4){const up=y>=66,sx=x+(up?6:-6),ey=y+(up?-30:30);out+=`<path d="M${sx} ${y}V${ey}" stroke="#172033" stroke-width="1.7"/>`;if(b<1)out+=`<path d="M${sx} ${ey}q14 10 5 19${b<=.25?` M${sx} ${ey+7}q14 10 5 19`:''}" fill="none" stroke="#172033" stroke-width="2"/>`; }if([.75,1.5,3].includes(b))out+=`<circle cx="${x+11}" cy="${y}" r="2"/>`; }out+=`<text x="${x}" y="136" text-anchor="middle" font-size="11">${mode==='mixed'?(n.isPause?'–':letterLabel(n)):''}</text>`;sum+=b;if(sum>=num*4/den-1e-6){out+=`<path d="M${x+22} 42V90" stroke="#334155"/>`;sum%=num*4/den;accidentals={};}});svg.innerHTML=out;svg.setAttribute('aria-label',notes.map(n=>(n.noteKey||'pauza')+' '+n.beats+' ćwierćnuty').join(', '));const wrap=document.getElementById('staff-wrap');if(!wrap.hidden)wrap.scrollLeft=Math.max(0,85+appState.songIndex*42-wrap.clientWidth/2);}
+        let micStream=null,micSource=null,micAnalyser=null,micFrame=0,micGeneration=0,practiceCount=0,stable=0,needRelease=false;
+        function resetPractice(){practiceCount=0;document.getElementById('practice-score').textContent='Poprawne: 0';}
+        function stopMic(){micGeneration++;cancelAnimationFrame(micFrame);if(micStream)micStream.getTracks().forEach(t=>t.stop());if(micSource)micSource.disconnect();micStream=micSource=micAnalyser=null;stable=0;needRelease=false;document.getElementById('mic-status').textContent='Mikrofon wyłączony. Analiza lokalna.';}
+        function estimatePitch(a,sr){let rms=Math.sqrt(a.reduce((s,v)=>s+v*v,0)/a.length);if(rms<.009)return 0;let min=Math.floor(sr/2100),max=Math.ceil(sr/420),scores=[];for(let lag=min;lag<=max;lag++){let cross=0,x=0,y=0;for(let i=0;i<a.length-max;i++){cross+=a[i]*a[i+lag];x+=a[i]**2;y+=a[i+lag]**2;}scores[lag]=cross/Math.sqrt(x*y||1);}let peak=0;for(let l=min+1;l<max;l++){if(scores[l]>.88&&scores[l]>=scores[l-1]&&scores[l]>scores[l+1]){peak=l;break;}}if(!peak)return 0;const y0=scores[peak-1],y1=scores[peak],y2=scores[peak+1],d=y0-2*y1+y2;return sr/(peak+(d?0.5*(y0-y2)/d:0));}
+        async function startMic(){pauseAutoPlay();stopMic();const gen=micGeneration;try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Mikrofon wymaga HTTPS lub localhost.');initAudio();await audioCtx.resume();const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(gen!==micGeneration){stream.getTracks().forEach(t=>t.stop());return;}micStream=stream;micSource=audioCtx.createMediaStreamSource(stream);micAnalyser=audioCtx.createAnalyser();micAnalyser.fftSize=2048;micSource.connect(micAnalyser);const a=new Float32Array(2048);let last=0;function frame(ts){if(!micStream)return;micFrame=requestAnimationFrame(frame);if(ts-last<75)return;last=ts;micAnalyser.getFloatTimeDomainData(a);const f=estimatePitch(a,audioCtx.sampleRate),target=FINGERINGS[appState.currentNote];if(!f){needRelease=false;stable=0;}if(!target){document.getElementById('mic-status').textContent='Pauza – naciśnij Pomiń pauzę po odczekaniu.';return;}const cents=f?1200*Math.log2(f/target.freq):Infinity;document.getElementById('mic-status').textContent=f?`${Math.round(f)} Hz · ${Math.round(cents)} centów względem ${appState.currentNote}`:'Zagraj '+appState.currentNote;if(f&&Math.abs(cents)<45&&!needRelease){if(++stable>=3){practiceCount++;document.getElementById('practice-score').textContent='Poprawne: '+practiceCount;stable=0;needRelease=true;const i=appState.songIndex;if(i>=appState.songNotes.length-1){stopMic();showToast('Ćwiczenie ukończone!');return;}goToSongIndex(i+1,false);}}else stable=0;}micFrame=requestAnimationFrame(frame);}catch(e){if(gen===micGeneration){stopMic();showToast('Mikrofon: '+e.message);}}}
+        function skipPracticeRest(){if(!appState.songNotes[appState.songIndex]?.isPause)return;if(appState.songIndex>=appState.songNotes.length-1){stopMic();showToast('Koniec ćwiczenia');}else goToSongIndex(appState.songIndex+1,false);}
+        function loadLesson(){const sel=document.getElementById('lesson');const text='# '+sel.selectedOptions[0].textContent+'\n'+sel.value;syncEditorWithSongText(text);loadSongFromText(text);resetPractice();}
+        function deleteCustom(){const key=document.getElementById('preset-songs').value;if(!Object.hasOwn(customSongs,key)){showToast('Wybierz własny utwór.');return;}if(!confirm('Usunąć wybrany utwór?'))return;const next={...customSongs};delete next[key];try{localStorage.setItem(CUSTOM_SONGS_STORAGE_KEY,JSON.stringify(next));customSongs=next;refreshCustomSongsDropdown();document.getElementById('preset-songs').value='cicha';loadPresetSong('cicha');showToast('Usunięto utwór.');}catch(e){showToast('Nie udało się usunąć utworu.');}}
+        function midiKey(m){const names=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'];const k=names[m%12]+(Math.floor(m/12)-5);if(!FINGERINGS[k])throw Error('Dźwięk poza zakresem: MIDI '+m);return k;}
+        function supportedBeats(b){const values=[.25,.5,.75,1,1.5,2,3,4];const v=values.reduce((a,x)=>Math.abs(x-b)<Math.abs(a-b)?x:a);if(Math.abs(v-b)>.055)throw Error('Nieobsługiwana wartość rytmiczna: '+b.toFixed(3));return v;}
+        function xmlTokens(text){const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))throw Error('Niepoprawny XML');const part=doc.querySelector('part');if(!part||doc.querySelectorAll('part').length!==1)throw Error('Wymagany jeden głos/partia.');let divisions=1,meter='4/4',tokens=[];for(const measure of part.querySelectorAll('measure')){if(measure.querySelector('backup,forward,chord,tie,grace'))throw Error('Wielogłosowość, wiązania i przednutki nie są obsługiwane.');const d=measure.querySelector('divisions');if(d)divisions=Number(d.textContent);const t=measure.querySelector('time');if(t)meter=t.querySelector('beats').textContent+'/'+t.querySelector('beat-type').textContent;for(const n of measure.querySelectorAll('note')){const b=supportedBeats(Number(n.querySelector('duration')?.textContent)/divisions);let key='-';if(!n.querySelector('rest')){const step=n.querySelector('step')?.textContent,oct=Number(n.querySelector('octave')?.textContent),alt=Number(n.querySelector('alter')?.textContent||0),base={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[step];key=midiKey((oct+1)*12+base+alt+12);}tokens.push(key+':'+b);}}return '@meter '+meter+'\n'+tokens.join(' ');}
+        function midiTokens(buffer){const a=new Uint8Array(buffer),d=new DataView(buffer);let p=0;const str=()=>String.fromCharCode(...a.slice(p,p+=4));if(str()!=='MThd')throw Error('Niepoprawny MIDI');const h=d.getUint32(p);p+=4;const format=d.getUint16(p),tracks=d.getUint16(p+2),division=d.getUint16(p+4);p+=h;if(format>1||division&32768||!division)throw Error('Nieobsługiwany format MIDI');let melodies=[];for(let j=0;j<tracks;j++){if(str()!=='MTrk')throw Error('Niepoprawny ślad');const len=d.getUint32(p);p+=4;const end=p+len;let tick=0,status=0,active=null,events=[];const vlq=()=>{let n=0,c,k=0;do{if(p>=end||++k>4)throw Error('Uszkodzony MIDI');c=a[p++];n=(n<<7)|(c&127);}while(c&128);return n;};while(p<end){tick+=vlq();let s=a[p];if(s&128){p++;status=s;}else s=status;if(s===255){p++;const l=vlq();p+=l;continue;}if(s===240||s===247){const l=vlq();p+=l;continue;}if(s<128||s>=240)throw Error('Nieobsługiwany MIDI');const k=s>>4,n=a[p++],v=(k===12||k===13)?0:a[p++];if((s&15)===9)continue;if(k===9&&v){if(active)throw Error('MIDI wielogłosowy');active={n,tick};}else if((k===8||k===9)&&active?.n===n){events.push({n,start:active.tick,end:tick});active=null;}}if(events.length)melodies.push(events);p=end;}if(melodies.length!==1)throw Error('Wymagana jedna ścieżka melodyczna');const ev=melodies[0],shift=Math.min(...ev.map(e=>e.n))<72?12:0;let tokens=[],prev=0;for(const e of ev){if(e.start>prev)tokens.push('-:'+supportedBeats((e.start-prev)/division));tokens.push(midiKey(e.n+shift)+':'+supportedBeats((e.end-e.start)/division));prev=e.end;}return tokens.join(' ');}
+        async function importMusic(input){const f=input.files[0];input.value='';if(!f)return;try{if(f.size>1000000)throw Error('Plik za duży');const body=/\.mid(i)?$/i.test(f.name)?midiTokens(await f.arrayBuffer()):xmlTokens(await f.text());const text='# '+f.name.replace(/\.[^.]+$/,'')+'\n'+body;if(loadSongFromText(text)){syncEditorWithSongText(text);showToast('Zaimportowano utwór. Sprawdź zapis i oktawę.');}}catch(e){showToast('Import: '+e.message);}}
+        window.addEventListener('pagehide',()=>{stopMic();stopVoices();clearTimeout(metroTimer);});
+        // Inicjalizacja aplikacji po załadowaniu strony
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('select-orientation').value = appState.orientation;
+            document.getElementById('select-flute-model').value = appState.fluteModel;
+            setSystem(appState.system); document.getElementById("btn-mute").setAttribute("aria-pressed","false"); document.getElementById("btn-metronome").setAttribute("aria-pressed","false");
+            initEditorKeyboard();
+            loadCustomSongsFromStorage();
+            loadPresetSong('cicha');
+        });
+    </script>
+</body>
+</html>
